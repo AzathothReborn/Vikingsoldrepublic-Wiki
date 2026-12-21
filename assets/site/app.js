@@ -66,6 +66,9 @@ const S = {
   drops: ['Botín', 'Drops'], chance: ['prob.', 'chance'], implants: ['Implantes por zona', 'Implants by zone'], laws: ['Leyes del planeta', 'Planet laws'],
   bmTitle: ['Mercado negro (contrabandistas, con Jabba)', 'Black market (smugglers, at Jabba)'], minBoss: ['jefes mín.', 'min. bosses'], priceC: ['Precio', 'Price'],
   bounties: ['Capturas posibles', 'Possible bounties'], fetches: ['Encargos posibles', 'Possible jobs'], reward: ['Recompensa', 'Reward'], after: ['tras', 'after'],
+  dropFrom: ['Lo sueltan', 'Dropped by'], forage: ['Se recolecta en', 'Forage on'], foodN: ['Comida', 'Food'], dishes: ['Platos', 'Dishes'], potions: ['Pociones', 'Potions'],
+  spices: ['Especias y hierbas', 'Spices and herbs'], foodLead: ['Del mod de criaturas: platos con su vida, aguante, eitr, regeneración y duración (min), y de dónde sale cada ingrediente.', 'From the creatures mod: dishes with their health, stamina, eitr, regen and duration (min), and where every ingredient comes from.'],
+  trophyLead: ['Cuélgalos en un soporte de objetos. Caen con 10 % de probabilidad (el del gorax y el del mitosaurio siempre) solo si los mata un jugador.', 'Hang them on an item stand. They drop with a 10% chance (the gorax and mythosaur ones always) only when a player kills the mob.'],
   of: ['de', 'of'], prev: ['Anterior', 'Previous'], next: ['Siguiente', 'Next'], close: ['Cerrar', 'Close'], mod: ['Mod', 'Mod'], from: ['de', 'from']
 };
 const t = k => (S[k] ? S[k][lang === 'es' ? 0 : 1] : k);
@@ -80,7 +83,7 @@ const fmt = n => (n == null ? '—' : Number(n).toLocaleString(lang === 'es' ? '
 const clip = (k, cap) => `<figure class="clip"><video muted loop playsinline preload="none" poster="assets/media/${k}.jpg"><source src="assets/media/${k}.mp4" type="video/mp4"></video><figcaption>${esc(cap || L(V.clips[k]))}</figcaption></figure>`;
 
 const pathIco = (p, cls = '') => `<div class="ico ring ${cls}" style="--c:${p.color}">${p.emblem ? `<img src="${p.emblem}" alt="">` : ''}</div>`;
-const NAV = [['inicio', 'home'], ['caminos', 'paths'], ['formas', 'forms'], ['armas', 'weapons'], ['armaduras', 'armor'], ['naves', 'ships'], ['criaturas', 'mobs'],
+const NAV = [['inicio', 'home'], ['caminos', 'paths'], ['formas', 'forms'], ['armas', 'weapons'], ['armaduras', 'armor'], ['naves', 'ships'], ['criaturas', 'mobs'], ['comida', 'foodN'],
   ['planetas', 'planets'], ['profesiones', 'profs'], ['mecanicas', 'mech'], ['minijuegos', 'games'], ['construccion', 'build'], ['objetos', 'items'], ['descargas', 'dl']];
 
 const app = document.getElementById('app');
@@ -178,7 +181,8 @@ function itemCard(it) {
   let info = '';
   if (it.cat === 'weapon' && it.s && it.s.dmg) info = `<div class="row" style="gap:8px;align-items:baseline"><span class="big">${fmt(dmgSum(it))}</span><span class="mute small">${esc(t('dmgTotal'))}</span></div><div class="dmg">${dmgTags(it)}</div>`;
   else if (it.s && it.s.armor) info = `<div class="row" style="gap:8px;align-items:baseline"><span class="big">${fmt(it.s.armor)}</span><span class="mute small">${esc(t('armorV'))}${it.s.armorLvl ? ` (+${fmt(it.s.armorLvl)} ${esc(t('perLvl'))})` : ''}</span></div>`;
-  else if (it.s && it.s.food) info = `<div class="dmg"><span>${esc(t('hp'))} ${fmt(it.s.food[0])}</span><span>${esc(t('st'))} ${fmt(it.s.food[1])}</span>${it.s.food[2] ? `<span>${esc(t('eitr'))} ${fmt(it.s.food[2])}</span>` : ''}</div>`;
+  if (!info && it.from && it.from.length) info = `<p class="small" style="margin:0">${esc(t('dropFrom'))}: ${esc(it.from.slice(0, 3).map(([m]) => nm(m)).join(', '))}${it.from.length > 3 ? '…' : ''}</p>`;
+  if (it.s && it.s.food) info = `<div class="dmg"><span>${esc(t('hp'))} ${fmt(it.s.food[0])}</span><span>${esc(t('st'))} ${fmt(it.s.food[1])}</span>${it.s.food[2] ? `<span>${esc(t('eitr'))} ${fmt(it.s.food[2])}</span>` : ''}</div>`;
   return `<button type="button" class="card" data-item="${esc(it.id)}"><div class="row">${ico(it.icon, L(it.n))}<div><h3>${esc(L(it.n))}</h3>${badge(it.mod)}</div></div>${info}${tg ? `<div class="tags">${tg}</div>` : ''}</button>`;
 }
 function pWeapons() {
@@ -244,7 +248,15 @@ function openMob(id) {
     ${m.atk ? `<h3>${esc(t('attacks'))}</h3><div class="dmg" style="margin-bottom:12px">${m.atk.map(([n, v]) => `<span>${esc(L(n))} ${fmt(v)}</span>`).join('')}</div>` : ''}
     ${m.drops ? `<h3>${esc(t('drops'))}</h3><div class="recipe" style="margin-bottom:12px">${m.drops.map(([d, c]) => `<span>${iconOf(d) ? `<img src="${esc(iconOf(d))}" alt="">` : '<i class="nx"></i>'}${esc(nm(d))} · ${c}%</span>`).join('')}</div>` : ''}
     <p class="small"><b>${esc(t('where'))}:</b> ${esc((m.w || []).join(' · ') || '—')}</p>`;
+  const lo = (window.VOR_LORE || {})[m.id] || (m.f && (window.VOR_FACLORE || {})[m.f]);
+  if (lo) document.getElementById('mBody').insertAdjacentHTML('beforeend', `<p style="color:#cfd6e1;border-left:3px solid var(--line);padding-left:12px;margin-top:10px">${esc(lo[lang === 'es' ? 0 : 1])}</p>`);
   document.getElementById('modal').hidden = false; document.getElementById('mClose').focus();
+}
+function srcLine(it) {
+  let h = '';
+  if (it.from && it.from.length) h += `<p class="small"><b>${esc(t('dropFrom'))}:</b> ${it.from.map(([m, c]) => `<a href="#" data-mob="${esc(m)}">${esc(nm(m))}</a> (${c}%)`).join(', ')}</p>`;
+  if (it.forage) h += `<p class="small"><b>${esc(t('forage'))}:</b> ${it.forage.map(p => `<a href="#planeta-${esc(p.toLowerCase().replace(/ /g, '-'))}">${esc(p)}</a>`).join(', ')}</p>`;
+  return h;
 }
 function mechExtra(id) {
   const X = D.xc;
@@ -333,7 +345,15 @@ function pItems() {
     : state.ocat === 'shipparts' ? i.sub === 'shipparts' : state.ocat === 'ammo' ? i.cat === 'ammo' : state.ocat === 'foods' ? (i.cat === 'food' && ['food', 'potion'].includes(i.sub)) || i.sub === 'food'
     : state.ocat === 'meat' ? i.cat === 'food' && i.sub === 'meat' : state.ocat === 'trophy' ? i.cat === 'trophy' : i.sub === 'credit';
   const list = D.items.filter(i => pick(i) && match(i));
-  return `<section class="band"><div class="wrap">${head(t('items'), t('itemsLead'), filterBox())}${chips(groups, state.ocat, 'ocat')}
+  return `<section class="band"><div class="wrap">${head(t('items'), state.ocat === 'trophy' ? t('trophyLead') : t('itemsLead'), filterBox())}${chips(groups, state.ocat, 'ocat')}
+    <div class="grid">${list.map(itemCard).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div></div></section>`;
+}
+function pFood() {
+  const g = [['food', t('dishes')], ['potion', t('potions')], ['meat', t('meat')], ['material', t('spices')]];
+  const cur = state.fcat || 'food';
+  const list = D.items.filter(i => i.cat === 'food' && i.sub === cur && match(i));
+  if (cur === 'food') list.sort((a, b) => ((b.s && b.s.food && b.s.food[0] + b.s.food[1]) || 0) - ((a.s && a.s.food && a.s.food[0] + a.s.food[1]) || 0));
+  return `<section class="band"><div class="wrap">${head(t('foodN'), t('foodLead'), filterBox())}${chips(g, cur, 'fcat')}
     <div class="grid">${list.map(itemCard).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div></div></section>`;
 }
 function pDownloads() {
@@ -386,6 +406,7 @@ function openItem(id) {
     ${res ? `<p class="small"><b>${esc(t('res'))}:</b> ${esc(res)}</p>` : ''}
     ${tags ? `<div class="tags" style="margin:10px 0">${tags}</div>` : ''}
     ${it.dropBy ? `<p class="small"><b>${esc(t('dropBy'))}:</b> ${esc(it.dropBy.map(nm).join(', '))}</p>` : ''}
+    ${srcLine(it)}
     ${st}
     ${it.r && it.r.length ? `<h3 style="margin-top:14px">${esc(t('recipe'))}</h3>${costRow(it.r)}` : ''}
     ${it.parts ? `<h3 style="margin-top:14px">${esc(t('parts'))}</h3>${costRow(it.parts)}` : ''}
@@ -416,6 +437,7 @@ function route() {
   else if (h === 'construccion') html = pBuild();
   else if (h === 'objetos') html = pItems();
   else if (h === 'descargas') html = pDownloads();
+  else if (h === 'comida') html = pFood();
   else if (h === 'buscar') html = pSearch();
   else html = pNotFound();
   if (navKey !== lastRoute) state.f = '';
@@ -463,7 +485,7 @@ document.addEventListener('click', e => {
   const it = e.target.closest('[data-item]');
   if (it) { openItem(it.dataset.item); return; }
   const mb = e.target.closest('[data-mob]');
-  if (mb) { openMob(mb.dataset.mob); return; }
+  if (mb) { e.preventDefault(); openMob(mb.dataset.mob); return; }
   const car = e.target.closest('[data-car]');
   if (car) { const c = document.getElementById('car'); c.scrollBy({ left: Number(car.dataset.car) * c.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (e.target.id === 'modal' || e.target.closest('#mClose')) closeModal();
