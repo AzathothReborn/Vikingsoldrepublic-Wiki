@@ -118,7 +118,7 @@ paths: [
       { es: 'Contratos de captura con Jabba el Hutt.', en: 'Bounty contracts with Jabba the Hutt.' },
       { es: 'En PvP, un jugador con 10 % de vida o menos queda en un bloque de carbonita (300 monedas).', en: 'In PvP, a player at 10% health or less ends up in a carbonite block (300 coins).' }
     ],
-    clips: ['scope'] },
+    clips: ['hunter-net-droid', 'thermal-vision', 'scope'] },
   { id: 'smuggler', emblem: 'assets/paths/smuggler.png', color: '#7fd45a', icon: 'STA_A280C', mods: ['core'],
     n: { es: 'Contrabandista', en: 'Smuggler' },
     tag: { es: 'Pilotos audaces al margen de la ley.', en: 'Daring pilots on the edge of the law.' },
@@ -331,7 +331,7 @@ mech: [
               'Con eso se preparan guisos y sopas en el caldero (la sopa de bantha lleva leche azul). Hay pociones de licorera, cafetera, condensado y agua presurizada. Haldor y el mercado negro venden especias y pociones.'],
          en: ['Every planet\'s beasts drop meat and hide; raw meat is roasted over the fire (25 to 40 s). Planets have forage: Naboo apples, Tatooine squash and eggplant, Mos Eisley pear, pallie fruit and ristras.',
               'With them you cook stews and soups in the cauldron (bantha soup needs blue milk). There are liquor, caf, condensate and pressurized water potions. Haldor and the black market sell spices and potions.'] } },
-  { id: 'trando', mod: 'core', n: { es: 'Visión térmica trandoshana', en: 'Trandoshan heat vision' },
+  { id: 'trando', mod: 'core', n: { es: 'Visión térmica trandoshana', en: 'Trandoshan heat vision' }, clip: 'thermal-vision',
     b: { es: ['Con un set trandoshano completo (como el de Bossk), Y enciende la visión térmica: ves cuerpos de sangre caliente a 40 m, incluso a través de paredes. Se enciende sola de noche.'],
          en: ['In a full Trandoshan set (like Bossk\'s), Y turns on heat vision: you see warm-blooded bodies within 40 m, even through walls. It turns on by itself at night.'] } }
 ],
@@ -388,7 +388,9 @@ clips: {
   'form-ataru': { es: 'Forma IV · Ataru', en: 'Form IV · Ataru' },
   'form-djemso': { es: 'Forma V · Djem So', en: 'Form V · Djem So' },
   'form-niman': { es: 'Forma VI · Niman', en: 'Form VI · Niman' },
-  'form-vaapad': { es: 'Forma VII · Vaapad', en: 'Form VII · Vaapad' }
+  'form-vaapad': { es: 'Forma VII · Vaapad', en: 'Form VII · Vaapad' },
+  'thermal-vision': { es: 'Visión térmica (set de Bossk)', en: 'Heat vision (Bossk\'s set)' },
+  'hunter-net-droid': { es: 'Red de captura y droide rastreador', en: 'Capture net and tracker droid' }
 },
 
 bosses: [

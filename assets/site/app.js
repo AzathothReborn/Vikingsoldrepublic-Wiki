@@ -96,7 +96,7 @@ function chips(list, cur, key) {
   return `<div class="chips" role="group">${list.map(([v, label]) => `<button type="button" class="chip" data-chip="${key}" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(label)}</button>`).join('')}</div>`;
 }
 function filterBox() { return `<input class="filter" id="flt" type="search" placeholder="${esc(t('filter'))}" value="${esc(state.f)}">`; }
-const match = (o) => !state.f || (L(o.n) + ' ' + (o.n.en || '') + ' ' + o.id).toLowerCase().includes(state.f.toLowerCase());
+const match = (o) => !state.f || ((o.n.es || '') + ' ' + (o.n.en || '') + ' ' + o.id).toLowerCase().includes(state.f.toLowerCase());
 
 // ---------------- páginas ----------------
 function pHome() {
@@ -204,7 +204,7 @@ function pArmor() {
     for (const i of arm) if (i.set) (sets[i.set] = sets[i.set] || []).push(i);
     const order = { helmet: 0, chest: 1, legs: 2 };
     const ok = Object.entries(sets).filter(([k, ps]) => (state.aline === 'all' || ps.some(p => (p.tags || []).includes(state.aline))) &&
-      (!state.f || (k + ' ' + ps.map(p => L(p.n)).join(' ')).toLowerCase().includes(state.f.toLowerCase())));
+      (!state.f || (k + ' ' + (D.setn[k] ? D.setn[k].es + ' ' + D.setn[k].en : '') + ' ' + ps.map(p => p.n.es + ' ' + p.n.en + ' ' + (p.d ? p.d.es + ' ' + p.d.en : '')).join(' ')).toLowerCase().includes(state.f.toLowerCase())));
     body = `<div class="grid lg">${ok.map(([k, ps]) => {
       ps.sort((a, b) => (order[a.sub] ?? 9) - (order[b.sub] ?? 9));
       const tot = ps.reduce((a, p) => a + ((p.s && p.s.armor) || 0), 0);
@@ -246,7 +246,7 @@ function openMob(id) {
   document.getElementById('mBody').innerHTML = `<div class="row" style="margin-right:44px"><span class="av" style="width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font:700 28px var(--hd);background:#1d2430">${esc(L(m.n)[0])}</span><div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(m.n))}</h2>${badge('mobs')}${m.boss ? ` <span class="tag red">${esc(t('boss'))}</span>` : ''}</div></div>
     <div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
     ${m.atk ? `<h3>${esc(t('attacks'))}</h3><div class="dmg" style="margin-bottom:12px">${m.atk.map(([n, v]) => `<span>${esc(L(n))} ${fmt(v)}</span>`).join('')}</div>` : ''}
-    ${m.drops ? `<h3>${esc(t('drops'))}</h3><div class="recipe" style="margin-bottom:12px">${m.drops.map(([d, c]) => `<span>${iconOf(d) ? `<img src="${esc(iconOf(d))}" alt="">` : '<i class="nx"></i>'}${esc(nm(d))} · ${c}%</span>`).join('')}</div>` : ''}
+    ${m.drops ? `<h3>${esc(t('drops'))}</h3><div class="recipe" style="margin-bottom:12px">${m.drops.map(([d, c, q]) => `<span>${iconOf(d) ? `<img src="${esc(iconOf(d))}" alt="">` : '<i class="nx"></i>'}${esc(nm(d))}${q ? ` ×${esc(q)}` : ''} · ${c}%</span>`).join('')}</div>` : ''}
     <p class="small"><b>${esc(t('where'))}:</b> ${esc((m.w || []).join(' · ') || '—')}</p>`;
   const lo = (window.VOR_LORE || {})[m.id] || (m.f && (window.VOR_FACLORE || {})[m.f]);
   if (lo) document.getElementById('mBody').insertAdjacentHTML('beforeend', `<p style="color:#cfd6e1;border-left:3px solid var(--line);padding-left:12px;margin-top:10px">${esc(lo[lang === 'es' ? 0 : 1])}</p>`);
@@ -279,7 +279,7 @@ function pMobs() {
   if (state.mtab === 'bosses') {
     body = `<div class="grid lg">${V.bosses.map(b => {
       const m = D.mobs.find(x => x.id === b.id) || D.chars.find(x => x.id === b.id);
-      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(m.hp)} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p><p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}</div>`;
+      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(m.hp)} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p><p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}${m ? `<button type="button" class="chip" data-mob="${esc(b.id)}" style="align-self:flex-start">${esc(lang === 'es' ? 'Ver ficha y botín' : 'Stats and loot')}</button>` : ''}</div>`;
     }).join('')}</div>`;
   } else if (state.mtab === 'creatures') {
     const g = [['people', t('people')], ['beast', t('beast')], ['droid', t('droids')]];
