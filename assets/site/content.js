@@ -75,7 +75,7 @@ paths: [
     abil: [
       ['V / Shift+V', { es: 'Empujón y atracción', en: 'Push and pull' }, { es: 'Igual que los Jedi: 20 de Fuerza cada uno, 10 m y 14 m.', en: 'Same as the Jedi: 20 Force each, 10 m and 14 m.' }],
       ['B (mantener)', { es: 'Relámpagos de la Fuerza', en: 'Force Lightning' }, { es: '20 de Fuerza por segundo, 12 m, hasta 3 objetivos, 90 de daño por segundo que ignora el 40 % de la armadura (x2 con La Fuerza 100). Con La Fuerza 50 evolucionan: +25 % de daño y un objetivo más.', en: '20 Force per second, 12 m, up to 3 targets, 90 damage per second ignoring 40% of armor (x2 at The Force 100). At The Force 50 they evolve: +25% damage and one more target.' }],
-      ['Z (mantener)', { es: 'Estrangulamiento', en: 'Force Choke' }, { es: 'Solo con el traje completo de Darth Vader: 14 de daño por segundo hasta 3,5 s, a 12 m. Espera de 18 s.', en: "Only in Darth Vader's full suit: 14 damage per second for up to 3.5 s, at 12 m. 18 s cooldown." }],
+      ['Z (mantener)', { es: 'Estrangulamiento', en: 'Force Choke' }, { es: 'Solo con el traje completo de Darth Vader: 14 de daño por segundo hasta 3,5 s, a 12 m. Espera de 18 s.', en: "Only in Darth Vader's full suit: 14 damage per second for up to 3.5 s, at 12 m. 18 s cooldown." }, 'force-choke'],
       ['Clic izq. + central', { es: 'Lanzar el sable', en: 'Saber throw' }, { es: '25 de aguante + 10 de Fuerza, 20 m de ida y vuelta.', en: '25 stamina + 10 Force, 20 m out and back.' }],
       ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Como los Jedi: bloquear con sable devuelve los disparos.', en: 'Like the Jedi: blocking with a saber sends bolts back.' }],
       ['N', { es: 'Meditar', en: 'Meditate' }, { es: 'Concentración: +50 % de regeneración, −25 % de costo y +20 % de daño de la Fuerza.', en: 'Concentration: +50% regen, −25% cost and +20% Force damage.' }]
@@ -191,7 +191,7 @@ forms: [
   { id: 'ataru', n: 'Ataru', num: 'IV', who: 'Yoda', clip: 'form-ataru', d: { es: 'Acrobacia: ataques un 18 % más rápidos y saltando, un 20 % menos de aguante; bloqueo x0,85. Su especial avanza 4 m en el aire.', en: 'Acrobatics: 18% faster leaping attacks, 20% less stamina; block x0.85. Its special covers 4 m in the air.' } },
   { id: 'djemso', n: 'Djem So', num: 'V', who: 'Vader', clip: 'form-djemso', d: { es: 'Poder: +20 % de daño y aturde un 60 % más; bloqueo x0,85.', en: 'Power: +20% damage and 60% more stagger; block x0.85.' } },
   { id: 'niman', n: 'Niman', num: 'VI', who: '—', clip: 'form-niman', d: { es: 'Equilibrio: los poderes cuestan un 20 % menos de Fuerza y +5 % de daño y bloqueo. Su especial te atrae al enemigo con la Fuerza y corta.', en: 'Balance: powers cost 20% less Force and +5% damage and block. Its special Force-pulls the enemy in and cuts.' } },
-  { id: 'juyo', n: 'Juyo', num: 'VII', who: 'Maul', only: 'sith', d: { es: 'Solo Sith: +15 % de daño, hasta +40 % más con poca vida; recibes un 15 % más de daño. Su especial son 7 golpes.', en: 'Sith only: +15% damage, up to +40% more at low health; you take 15% more damage. Its special is 7 hits.' } },
+  { id: 'juyo', n: 'Juyo', num: 'VII', who: 'Maul', clip: 'form-juyo', only: 'sith', d: { es: 'Solo Sith: +15 % de daño, hasta +40 % más con poca vida; recibes un 15 % más de daño. Su especial son 7 golpes.', en: 'Sith only: +15% damage, up to +40% more at low health; you take 15% more damage. Its special is 7 hits.' } },
   { id: 'vaapad', n: 'Vaapad', num: 'VII', who: 'Mace Windu', clip: 'form-vaapad', only: 'jedi', d: { es: 'Solo Jedi: +10 % de daño y +30 % durante 3 s después de recibir un golpe; recibes un 10 % más de daño.', en: 'Jedi only: +10% damage and +30% for 3 s after being hit; you take 10% more damage.' } }
 ],
 
@@ -390,7 +390,9 @@ clips: {
   'form-niman': { es: 'Forma VI · Niman', en: 'Form VI · Niman' },
   'form-vaapad': { es: 'Forma VII · Vaapad', en: 'Form VII · Vaapad' },
   'thermal-vision': { es: 'Visión térmica (set de Bossk)', en: 'Heat vision (Bossk\'s set)' },
-  'hunter-net-droid': { es: 'Red de captura y droide rastreador', en: 'Capture net and tracker droid' }
+  'hunter-net-droid': { es: 'Red de captura y droide rastreador', en: 'Capture net and tracker droid' },
+  'form-juyo': { es: 'Forma VII · Juyo', en: 'Form VII · Juyo' },
+  'force-choke': { es: 'Estrangulamiento de Vader', en: "Vader's Force choke" }
 },
 
 bosses: [

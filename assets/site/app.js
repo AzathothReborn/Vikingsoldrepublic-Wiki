@@ -95,6 +95,8 @@ function head(title, lead, extra = '') {
 function chips(list, cur, key) {
   return `<div class="chips" role="group">${list.map(([v, label]) => `<button type="button" class="chip" data-chip="${key}" data-v="${esc(v)}" aria-pressed="${v === cur}">${esc(label)}</button>`).join('')}</div>`;
 }
+const KEY_EN = [['(mantener)', '(hold)'], ['(toque)', '(tap)'], ['(pilotando)', '(flying)'], ['(con jetpack)', '(with jetpack)'], ['Bloq. Mayús + Saltar', 'Caps Lock + Jump'], ['Clic izq. + central', 'Left + middle click'], ['Bloquear', 'Block']];
+function keyL(k) { return lang === 'en' ? KEY_EN.reduce((a, [e, n]) => a.replace(e, n), k) : k; }
 function filterBox() { return `<input class="filter" id="flt" type="search" placeholder="${esc(t('filter'))}" value="${esc(state.f)}">`; }
 const match = (o) => !state.f || ((o.n.es || '') + ' ' + (o.n.en || '') + ' ' + o.id).toLowerCase().includes(state.f.toLowerCase());
 
@@ -151,7 +153,7 @@ function pPath(id) {
     <div class="pathhead">${pathIco(p, 'lg')}<div><h1 style="color:${p.color}">${esc(L(p.n))}</h1><p class="mute" style="font-size:18px;margin:0 0 10px">${esc(L(p.tag))}</p><div class="tags">${p.mods.map(badge).join('')}</div></div></div>
   </div></section>
   <section class="band alt"><div class="wrap cols">
-    <div><h2>${esc(t('abilities'))}</h2><div class="abil">${p.abil.map(([k, n, d, c]) => `<div class="ab"><div><span class="key">${esc(k)}</span></div><div><h4>${esc(L(n))}</h4><p>${esc(L(d))}</p>${c ? `<div style="margin-top:10px;max-width:420px">${clip(c)}</div>` : ''}</div></div>`).join('')}</div></div>
+    <div><h2>${esc(t('abilities'))}</h2><div class="abil">${p.abil.map(([k, n, d, c]) => `<div class="ab"><div><span class="key">${esc(keyL(k))}</span></div><div><h4>${esc(L(n))}</h4><p>${esc(L(d))}</p>${c ? `<div style="margin-top:10px;max-width:420px">${clip(c)}</div>` : ''}</div></div>`).join('')}</div></div>
     <div><h2>${esc(t('passives'))}</h2><ul class="clean">${p.pass.map(x => `<li>${esc(L(x))}</li>`).join('')}</ul>
       ${p.gift ? `<h3 style="margin-top:20px">${esc(t('gift'))}</h3><p class="mute">${esc(L(p.gift))}</p>` : ''}
       <h3 style="margin-top:20px">${esc(t('bonus'))}</h3><p class="mute small">${esc(t('bonusLead'))}</p><div class="tags">${skills}</div>
