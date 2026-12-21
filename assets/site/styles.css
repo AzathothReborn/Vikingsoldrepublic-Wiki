@@ -118,6 +118,9 @@ ul.clean{margin:0;padding-left:1.1em}ul.clean li{margin:.25em 0}
 .carnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#141a24;cursor:pointer;font-size:20px}
 .gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .gal .clip{flex:none}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card .clip{flex:none}
+.card .clip figcaption{font-size:12px}
 
 /* planetas */
 .planets{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}

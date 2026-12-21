@@ -185,14 +185,14 @@ skills: {
 },
 
 forms: [
-  { id: 'shiicho', n: 'Shii-Cho', num: 'I', who: 'Kit Fisto', clip: 'saber-form', d: { es: 'Contra grupos: +10 % de daño por cada enemigo extra a 6 m (máximo +35 %). Su especial gira 360°.', en: 'Against groups: +10% damage for each extra enemy within 6 m (max +35%). Its special spins 360°.' } },
-  { id: 'makashi', n: 'Makashi', num: 'II', who: 'Dooku', d: { es: 'Duelos: +25 % de daño contra Jedi y Sith y ventaja en la puja de sables. Desviar disparos cuesta un 30 % más. Su especial para golpes cuerpo a cuerpo.', en: 'Dueling: +25% damage vs Jedi and Sith and an edge in saber locks. Deflecting bolts costs 30% more. Its special parries melee hits.' } },
-  { id: 'soresu', n: 'Soresu', num: 'III', who: 'Obi-Wan', d: { es: 'Defensa: bloqueo x1,35 y desviar cuesta un 40 % menos; un 10 % menos de daño.', en: 'Defense: block x1.35 and deflecting costs 40% less; 10% less damage.' } },
-  { id: 'ataru', n: 'Ataru', num: 'IV', who: 'Yoda', d: { es: 'Acrobacia: ataques un 18 % más rápidos y saltando, un 20 % menos de aguante; bloqueo x0,85. Su especial avanza 4 m en el aire.', en: 'Acrobatics: 18% faster leaping attacks, 20% less stamina; block x0.85. Its special covers 4 m in the air.' } },
-  { id: 'djemso', n: 'Djem So', num: 'V', who: 'Vader', d: { es: 'Poder: +20 % de daño y aturde un 60 % más; bloqueo x0,85.', en: 'Power: +20% damage and 60% more stagger; block x0.85.' } },
-  { id: 'niman', n: 'Niman', num: 'VI', who: '—', d: { es: 'Equilibrio: los poderes cuestan un 20 % menos de Fuerza y +5 % de daño y bloqueo. Su especial te atrae al enemigo con la Fuerza y corta.', en: 'Balance: powers cost 20% less Force and +5% damage and block. Its special Force-pulls the enemy in and cuts.' } },
+  { id: 'shiicho', n: 'Shii-Cho', num: 'I', who: 'Kit Fisto', clip: 'form-shiicho', d: { es: 'Contra grupos: +10 % de daño por cada enemigo extra a 6 m (máximo +35 %). Su especial gira 360°.', en: 'Against groups: +10% damage for each extra enemy within 6 m (max +35%). Its special spins 360°.' } },
+  { id: 'makashi', n: 'Makashi', num: 'II', who: 'Dooku', clip: 'form-makashi', d: { es: 'Duelos: +25 % de daño contra Jedi y Sith y ventaja en la puja de sables. Desviar disparos cuesta un 30 % más. Su especial para golpes cuerpo a cuerpo.', en: 'Dueling: +25% damage vs Jedi and Sith and an edge in saber locks. Deflecting bolts costs 30% more. Its special parries melee hits.' } },
+  { id: 'soresu', n: 'Soresu', num: 'III', who: 'Obi-Wan', clip: 'form-soresu', d: { es: 'Defensa: bloqueo x1,35 y desviar cuesta un 40 % menos; un 10 % menos de daño.', en: 'Defense: block x1.35 and deflecting costs 40% less; 10% less damage.' } },
+  { id: 'ataru', n: 'Ataru', num: 'IV', who: 'Yoda', clip: 'form-ataru', d: { es: 'Acrobacia: ataques un 18 % más rápidos y saltando, un 20 % menos de aguante; bloqueo x0,85. Su especial avanza 4 m en el aire.', en: 'Acrobatics: 18% faster leaping attacks, 20% less stamina; block x0.85. Its special covers 4 m in the air.' } },
+  { id: 'djemso', n: 'Djem So', num: 'V', who: 'Vader', clip: 'form-djemso', d: { es: 'Poder: +20 % de daño y aturde un 60 % más; bloqueo x0,85.', en: 'Power: +20% damage and 60% more stagger; block x0.85.' } },
+  { id: 'niman', n: 'Niman', num: 'VI', who: '—', clip: 'form-niman', d: { es: 'Equilibrio: los poderes cuestan un 20 % menos de Fuerza y +5 % de daño y bloqueo. Su especial te atrae al enemigo con la Fuerza y corta.', en: 'Balance: powers cost 20% less Force and +5% damage and block. Its special Force-pulls the enemy in and cuts.' } },
   { id: 'juyo', n: 'Juyo', num: 'VII', who: 'Maul', only: 'sith', d: { es: 'Solo Sith: +15 % de daño, hasta +40 % más con poca vida; recibes un 15 % más de daño. Su especial son 7 golpes.', en: 'Sith only: +15% damage, up to +40% more at low health; you take 15% more damage. Its special is 7 hits.' } },
-  { id: 'vaapad', n: 'Vaapad', num: 'VII', who: 'Mace Windu', only: 'jedi', d: { es: 'Solo Jedi: +10 % de daño y +30 % durante 3 s después de recibir un golpe; recibes un 10 % más de daño.', en: 'Jedi only: +10% damage and +30% for 3 s after being hit; you take 10% more damage.' } }
+  { id: 'vaapad', n: 'Vaapad', num: 'VII', who: 'Mace Windu', clip: 'form-vaapad', only: 'jedi', d: { es: 'Solo Jedi: +10 % de daño y +30 % durante 3 s después de recibir un golpe; recibes un 10 % más de daño.', en: 'Jedi only: +10% damage and +30% for 3 s after being hit; you take 10% more damage.' } }
 ],
 
 professions: [
@@ -381,7 +381,14 @@ clips: {
   'double-saber': { es: 'Sable doble', en: 'Double-bladed saber' },
   'clones': { es: 'Clones en combate', en: 'Clones in battle' },
   'blaster': { es: 'Bláster', en: 'Blaster fire' },
-  'sith-corridor': { es: 'Sith en una base imperial', en: 'A Sith in an Imperial base' }
+  'sith-corridor': { es: 'Sith en una base imperial', en: 'A Sith in an Imperial base' },
+  'form-shiicho': { es: 'Forma I · Shii-Cho', en: 'Form I · Shii-Cho' },
+  'form-makashi': { es: 'Forma II · Makashi', en: 'Form II · Makashi' },
+  'form-soresu': { es: 'Forma III · Soresu', en: 'Form III · Soresu' },
+  'form-ataru': { es: 'Forma IV · Ataru', en: 'Form IV · Ataru' },
+  'form-djemso': { es: 'Forma V · Djem So', en: 'Form V · Djem So' },
+  'form-niman': { es: 'Forma VI · Niman', en: 'Form VI · Niman' },
+  'form-vaapad': { es: 'Forma VII · Vaapad', en: 'Form VII · Vaapad' }
 },
 
 bosses: [

@@ -122,7 +122,7 @@ function pHome() {
   </div></section>
   <section class="band"><div class="wrap">
     ${head(t('clipsTitle'), t('clipsLead'), `<div class="carnav"><button type="button" data-car="-1" aria-label="${esc(t('prev'))}">‹</button><button type="button" data-car="1" aria-label="${esc(t('next'))}">›</button></div>`)}
-    <div class="clips" id="car">${Object.keys(V.clips).map(k => clip(k)).join('')}</div>
+    <div class="clips" id="car">${Object.keys(V.clips).filter(k => !k.startsWith('form-')).map(k => clip(k)).join('')}</div>
   </div></section>
   <section class="band alt"><div class="wrap">
     ${head(t('galaxyTitle'), t('galaxyLead'), `<a class="btn" href="#planetas">${esc(t('seeAll'))}</a>`)}
@@ -166,7 +166,7 @@ function pPath(id) {
 
 function pForms() {
   return `<section class="band"><div class="wrap">${head(t('forms'), t('formsLead'))}
-    <div class="grid">${V.forms.map(f => `<div class="card"><div class="row" style="justify-content:space-between"><span class="big" style="color:var(--kyber)">${esc(f.num)}</span>${f.only ? `<span class="tag ${f.only === 'sith' ? 'red' : 'blue'}">${esc(t(f.only === 'sith' ? 'onlySith' : 'onlyJedi'))}</span>` : ''}</div><h3>${esc(f.n)}</h3><p class="small">${esc(f.who)}</p><p>${esc(L(f.d))}</p></div>`).join('')}</div>
+    <div class="grid wide">${V.forms.map(f => `<div class="card">${f.clip ? clip(f.clip, lang === 'es' ? 'En el juego' : 'In game') : ''}<div class="row" style="justify-content:space-between"><span class="big" style="color:var(--kyber)">${esc(f.num)}</span>${f.only ? `<span class="tag ${f.only === 'sith' ? 'red' : 'blue'}">${esc(t(f.only === 'sith' ? 'onlySith' : 'onlyJedi'))}</span>` : ''}</div><h3>${esc(f.n)}</h3><p class="small">${esc(f.who)}</p><p>${esc(L(f.d))}</p></div>`).join('')}</div>
     <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${['saber-form', 'double-saber', 'saber-clash', 'sith-corridor'].map(k => clip(k)).join('')}</div>
   </div></section>`;
 }
