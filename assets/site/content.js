@@ -54,7 +54,7 @@ paths: [
       ['Shift+V', { es: 'Atracción de la Fuerza', en: 'Force Pull' }, { es: '20 de Fuerza, hasta 14 m: trae al objetivo hasta 1,8 m de ti.', en: '20 Force, up to 14 m: brings the target within 1.8 m of you.' }, 'force-pull'],
       ['B', { es: 'Escudo de la Fuerza', en: 'Force Shield' }, { es: '35 de Fuerza, 15 s. Absorbe 200 de daño + 15 por nivel de La Fuerza (1700 al 100). También cubre a los aliados a 6 m. Espera de 45 s.', en: '35 Force, 15 s. Absorbs 200 damage + 15 per level of The Force (1700 at 100). Also covers allies within 6 m. 45 s cooldown.' }, 'force-shield'],
       ['Clic izq. + central', { es: 'Lanzar el sable', en: 'Saber throw' }, { es: '25 de aguante + 10 de Fuerza. Vuela 20 m cortando todo a su paso y vuelve a tu mano.', en: '25 stamina + 10 Force. Flies 20 m cutting everything in its path and returns to your hand.' }, 'saber-throw'],
-      ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Bloquear con sable devuelve los disparos bláster (12 de Fuerza cada uno): al tirador si lo apuntas, o al enemigo más cercano a tu mira.', en: 'Blocking with a saber sends blaster bolts back (12 Force each): to the shooter if you aim at them, or to the enemy closest to your aim.' }],
+      ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Bloquear con sable devuelve los disparos bláster (12 de Fuerza cada uno): al tirador si lo apuntas, o al enemigo más cercano a tu mira.', en: 'Blocking with a saber sends blaster bolts back (12 Force each): to the shooter if you aim at them, or to the enemy closest to your aim.' }, 'deflect-sith'],
       ['Bloq. Mayús + Saltar', { es: 'Salto de la Fuerza', en: 'Force jump' }, { es: '20 de Fuerza: salto unas 9 veces más alto, sin daño al caer desde esa altura.', en: '20 Force: a jump about 9 times higher, with no fall damage from that height.' }, 'force-jump'],
       ['N', { es: 'Meditar', en: 'Meditate' }, { es: 'Hasta 60 s sin enemigos a 25 m: ganas Concentración (más regeneración de Fuerza, poderes más baratos y fuertes).', en: 'Up to 60 s with no enemies within 25 m: you gain Concentration (more Force regen, cheaper and stronger powers).' }, 'meditate']
     ],
@@ -77,7 +77,7 @@ paths: [
       ['B (mantener)', { es: 'Relámpagos de la Fuerza', en: 'Force Lightning' }, { es: '20 de Fuerza por segundo, 12 m, hasta 3 objetivos, 90 de daño por segundo que ignora el 40 % de la armadura (x2 con La Fuerza 100). Con La Fuerza 50 evolucionan: +25 % de daño y un objetivo más.', en: '20 Force per second, 12 m, up to 3 targets, 90 damage per second ignoring 40% of armor (x2 at The Force 100). At The Force 50 they evolve: +25% damage and one more target.' }, 'sith-lightning'],
       ['Z (mantener)', { es: 'Estrangulamiento', en: 'Force Choke' }, { es: 'Solo con el traje completo de Darth Vader: 14 de daño por segundo hasta 3,5 s, a 12 m. Espera de 18 s.', en: "Only in Darth Vader's full suit: 14 damage per second for up to 3.5 s, at 12 m. 18 s cooldown." }, 'force-choke'],
       ['Clic izq. + central', { es: 'Lanzar el sable', en: 'Saber throw' }, { es: '25 de aguante + 10 de Fuerza, 20 m de ida y vuelta.', en: '25 stamina + 10 Force, 20 m out and back.' }],
-      ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Como los Jedi: bloquear con sable devuelve los disparos.', en: 'Like the Jedi: blocking with a saber sends bolts back.' }],
+      ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Como los Jedi: bloquear con sable devuelve los disparos.', en: 'Like the Jedi: blocking with a saber sends bolts back.' }, 'deflect-sith'],
       ['N', { es: 'Meditar', en: 'Meditate' }, { es: 'Concentración: +50 % de regeneración, −25 % de costo y +20 % de daño de la Fuerza.', en: 'Concentration: +50% regen, −25% cost and +20% Force damage.' }]
     ],
     pass: [
@@ -219,7 +219,7 @@ mech: [
          en: ['Choosing Jedi or Sith gives you a white kyber crystal and a hilt. With the hilt and the crystal in your inventory, meditate the full minute: the ritual builds your saber.',
               'Three hilts: single saber (1 crystal), double-bladed saber (2 crystals) and two sabers, one in each hand (2 crystals). The white crystal gives Jedi a random color; Sith bleed it red.',
               'If you change path, meditating with your saber bleeds it (Sith) or heals it (Jedi). Training sabers go up to quality 4 with iron.'] } },
-  { id: 'bloqueo', mod: 'core', n: { es: 'Bloqueo, desvío, cortosis y relámpagos', en: 'Blocking, deflecting, cortosis and lightning' },
+  { id: 'bloqueo', mod: 'core', n: { es: 'Bloqueo, desvío, cortosis y relámpagos', en: 'Blocking, deflecting, cortosis and lightning' }, clip: 'deflect-sith',
     b: { es: ['Cada golpe bloqueado con sable cuesta 5 de Fuerza a Jedi y Sith, y no te quema, congela ni envenena.',
               'Los relámpagos Sith solo se bloquean con sables, armas de cortosis, vibroarmas o phrik.',
               'Bloquear un sable con un arma de cortosis tiene un 35 % de apagarlo entre 2 y 5 segundos.',
@@ -427,6 +427,7 @@ clips: {
   'ship-tie': { es: 'Caza TIE en el espacio: escudo, misil entrante y bengalas', en: 'TIE fighter in space: shield, incoming missile and flares' },
   'ship-tie-flight': { es: 'Caza TIE: del suelo al aire, cabina y disparos', en: 'TIE fighter: from the ground to the air, cockpit and shots' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
+  'deflect-sith': { es: 'Un Lord Sith devuelve los disparos con su sable y el tirador cae con sus propios tiros', en: 'A Sith Lord sends the bolts back with his saber and the shooter falls to his own shots' },
   'hyperspace-map': { es: 'Desde el Halcón: mapa galáctico, elegir planeta, salto al hiperespacio y llegada', en: 'From the Falcon: galaxy map, picking a planet, hyperspace jump and arrival' },
   'jabba-contract': { es: 'Hablar con Jabba y tomar un cargamento sellado en la pestaña Encargos', en: 'Talking to Jabba and taking a sealed cargo from the Jobs tab' },
   'cargo-run': { es: 'Cargamento de Jabba: la caja al Halcón, hiperespacio a Mustafar y entrega. Jabba te considera Recadero', en: "Jabba's cargo run: the crate onto the Falcon, hyperspace to Mustafar and delivery. Jabba now sees you as an Errand Runner" },
