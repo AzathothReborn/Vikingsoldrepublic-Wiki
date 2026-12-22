@@ -246,7 +246,7 @@ mech: [
          en: ['They need energy batteries. Shift + Space to turn on, Ctrl + Space to turn off and Ctrl to descend.',
               'The Jetpack proficiency skill rises while flying: up to 20% more speed and 25% fewer batteries.',
               'Mandalorians with a jetpack fire homing missiles (V).'] } },
-  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' }, clip: 'laat',
+  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' }, clip: 'ship-eta2',
     b: { es: ['F cambia entre tierra y vuelo, R sube, Ctrl baja y Shift + W da turbo. La cámara apunta la nave.',
               'Clic izquierdo dispara los cañones láser y clic derecho lanza misiles rastreadores (las naves que los tienen). H enciende el escudo: absorbe 10 000 de daño y se recarga en 3 minutos.',
               'Bengalas contra misiles, bombas (LAAT/i y Slave I), embestidas con la moto, armas de iones y subsistemas que se dañan por separado. Los choques hacen daño según la velocidad.',
@@ -400,6 +400,12 @@ clips: {
   'lightning-vs-saber': { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
   'neural-tank': { es: 'Tanque neuronal', en: 'Neural tank' },
   'laat': { es: 'Volando en la cañonera LAAT/i', en: 'Flying the LAAT/i gunship' },
+  'ship-eta2': { es: 'Eta-2 Actis: cabina, disparos y escudo', en: 'Eta-2 Actis: cockpit, shots and shield' },
+  'ship-xwing': { es: 'Ala-X T-65: despegue, vuelo y escudo', en: 'T-65 X-wing: take-off, flight and shield' },
+  'ship-slave': { es: 'Nave patrullera Slave: cabina, vuelo y escudo', en: 'Slave patrol ship: cockpit, flight and shield' },
+  'ship-razor': { es: 'Razor Crest: por dentro y despegue', en: 'Razor Crest: inside and take-off' },
+  'ship-delta7': { es: 'Delta-7B Aethersprite: despegue y vuelo', en: 'Delta-7B Aethersprite: take-off and flight' },
+  'ship-laat-combat': { es: 'Cañonera LAAT/i en vuelo, disparando', en: 'LAAT/i gunship in flight, firing' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
   'tyranus': { es: 'Contra Darth Tyranus', en: 'Fighting Darth Tyranus' },
   'geonosis-hive': { es: 'La Gran Colmena de Geonosis', en: 'The Great Hive of Geonosis' },
@@ -420,6 +426,15 @@ bosses: [
   { id: 'STA_Rancor', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } },
   { id: 'STA_AsajjVentress', where: 'Dathomir', clip: 'ventress', d: { es: 'La asesina de Dathomir entrenada por Dooku, con sus dos sables curvos, en los bosques de las Hermanas de la Noche.', en: 'The Dathomirian assassin trained by Dooku, with her two curved sabers, in the Nightsisters\' forests.' } }
 ],
+
+shipClips: {
+  STA_Eta2_ActisInterceptor: ['ship-eta2'],
+  STA_xwing: ['ship-xwing'],
+  STA_SLAVE: ['ship-slave'],
+  STA_Razor: ['ship-razor'],
+  STA_Delta7B_Aethersprite: ['ship-delta7'],
+  STA_LAATi: ['ship-laat-combat', 'laat']
+},
 
 planetClips: {
   tatooine: ['tatooine-sith', 'sarlacc-eat'],

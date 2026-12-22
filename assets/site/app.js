@@ -45,7 +45,7 @@ const S = {
   bombs: ['bombas', 'bombs'], ram: ['embestida', 'ramming'], quad: ['torretas cuádruples', 'quad turrets'],
   bosses: ['Jefes', 'Bosses'], creatures: ['Criaturas', 'Creatures'], chars: ['Personajes', 'Characters'], people: ['Especies', 'Species'], beast: ['Bestias', 'Beasts'], droids: ['Droides', 'Droids'],
   mobsLead: ['Del mod de criaturas. Los mobs que matan otros mobs no sueltan botín. Los personajes son "clones" del jugador con su armadura y su arma.', 'From the creatures mod. Mobs killed by other mobs drop no loot. Characters are player "clones" with their own armor and weapon.'],
-  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
+  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], hasVideo: ['Video', 'Video'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
   planetsLead: ['Del mod de planetas. Cada uno con su bioma, clima, minerales, fauna y lugares con guarnición.', 'From the planets mod. Each one with its biome, weather, ores, wildlife and garrisoned places.'],
   biome: ['Bioma', 'Biome'], weather: ['Clima', 'Weather'], ores: ['Minerales', 'Ores'], wild: ['Fauna', 'Wildlife'], places: ['Lugares', 'Places'],
   dungeon: ['mazmorra', 'dungeon'], garrison: ['Guarnición', 'Garrison'], senate: ['En venta para el Senado', 'For sale to the Senate'], price: ['precio', 'price'], income: ['ingreso diario', 'daily income'], upkeep: ['mantención semanal', 'weekly upkeep'],
@@ -232,9 +232,9 @@ function pShips() {
     ${kinds.map(k => by(k).length ? `<h2 style="margin-top:20px">${esc(t(k))}</h2><div class="grid">${by(k).map(s => {
       const w = (s.w || []).map(([a, n]) => `<span class="tag">${n > 1 ? n + ' ' : ''}${esc(t(a))}</span>`).join('');
       const sp = s.fl ? bars([[t('speed'), s.fl.ForwardSpeed], [t('boost'), s.fl.ForwardBoostSpeed]], 125, '#5cc2ff') : '';
-      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${sp}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
+      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${sp}${(V.shipClips || {})[s.id] ? `<span class="tag vid">▶ ${esc(t('hasVideo'))}</span>` : ''}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
     }).join('')}</div>` : '').join('')}
-    <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${['gorax', 'grievous'].map(k => clip(k)).join('')}</div>
+    <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${[...new Set(Object.values(V.shipClips || {}).flat())].map(k => clip(k)).join('')}</div>
   </div></section>`;
 }
 function mobCard(m, sub) {
@@ -416,10 +416,12 @@ function openItem(id) {
     ${st}
     ${it.r && it.r.length ? `<h3 style="margin-top:14px">${esc(t('recipe'))}</h3>${costRow(it.r)}` : ''}
     ${it.parts ? `<h3 style="margin-top:14px">${esc(t('parts'))}</h3>${costRow(it.parts)}` : ''}
-    ${it.u && it.u.length ? `<h3 style="margin-top:14px">${esc(t('upgrade'))}</h3>${costRow(it.u)}` : ''}`;
+    ${it.u && it.u.length ? `<h3 style="margin-top:14px">${esc(t('upgrade'))}</h3>${costRow(it.u)}` : ''}
+    ${(V.shipClips || {})[it.id] ? `<h3 style="margin-top:14px">${esc(t('clips'))}</h3><div class="gal mgal">${V.shipClips[it.id].map(k => clip(k)).join('')}</div>` : ''}`;
   const m = document.getElementById('modal'); m.hidden = false; document.getElementById('mClose').focus();
+  wireVideos();
 }
-function closeModal() { document.getElementById('modal').hidden = true; }
+function closeModal() { document.querySelectorAll('#mBody video').forEach(v => { try { v.pause(); } catch (er) {} }); document.getElementById('modal').hidden = true; }
 
 // ---------------- router ----------------
 let lastRoute = null;

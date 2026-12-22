@@ -184,3 +184,5 @@ button.card.mob{width:100%}
 .pfcopy{border:1px solid #3a465c;background:#1f2736;color:var(--ink);border-radius:8px;padding:5px 12px;font:600 13px var(--hd,inherit);cursor:pointer;min-height:32px}
 .pfcopy:hover{border-color:var(--gold)}.pfcopy.ok{border-color:#3f8f5a;color:#9fe0b3}
 .pfids .pfid{margin-top:0;line-height:1.5}
+.tag.vid{align-self:flex-start;background:#1d2a3a;color:#8fd0ff;border-color:#2c4a66}
+.mgal{grid-template-columns:1fr}
