@@ -45,7 +45,7 @@ const S = {
   bombs: ['bombas', 'bombs'], ram: ['embestida', 'ramming'], quad: ['torretas cuádruples', 'quad turrets'],
   bosses: ['Jefes', 'Bosses'], creatures: ['Criaturas', 'Creatures'], chars: ['Personajes', 'Characters'], people: ['Especies', 'Species'], beast: ['Bestias', 'Beasts'], droids: ['Droides', 'Droids'],
   mobsLead: ['Del mod de criaturas. Los mobs que matan otros mobs no sueltan botín. Los personajes son "clones" del jugador con su armadura y su arma.', 'From the creatures mod. Mobs killed by other mobs drop no loot. Characters are player "clones" with their own armor and weapon.'],
-  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'],
+  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
   planetsLead: ['Del mod de planetas. Cada uno con su bioma, clima, minerales, fauna y lugares con guarnición.', 'From the planets mod. Each one with its biome, weather, ores, wildlife and garrisoned places.'],
   biome: ['Bioma', 'Biome'], weather: ['Clima', 'Weather'], ores: ['Minerales', 'Ores'], wild: ['Fauna', 'Wildlife'], places: ['Lugares', 'Places'],
   dungeon: ['mazmorra', 'dungeon'], garrison: ['Guarnición', 'Garrison'], senate: ['En venta para el Senado', 'For sale to the Senate'], price: ['precio', 'price'], income: ['ingreso diario', 'daily income'], upkeep: ['mantención semanal', 'weekly upkeep'],
@@ -178,6 +178,8 @@ function dmgTags(it) {
   const d = (it.s && it.s.dmg) || {}; const NM = { slash: ['Corte', 'Slash'], pierce: ['Perforación', 'Pierce'], blunt: ['Contundente', 'Blunt'], fire: ['Fuego', 'Fire'], lightning: ['Rayo', 'Lightning'], frost: ['Hielo', 'Frost'], poison: ['Veneno', 'Poison'], spirit: ['Espíritu', 'Spirit'], chop: ['Tala', 'Chop'], pickaxe: ['Pico', 'Pickaxe'], true: ['Verdadero', 'True'] };
   return Object.entries(d).map(([k, v]) => `<span>${esc((NM[k] || [k, k])[lang === 'es' ? 0 : 1])} ${fmt(v)}</span>`).join('');
 }
+const pfId = id => `<code class="pfid">${esc(id)}</code>`;
+const pfLine = id => `<p class="pf"><span class="pfl">Prefab</span><code class="pfc" title="${esc(t('spawnHint'))}">${esc(id)}</code><button type="button" class="pfcopy" data-copy="${esc(id)}">${esc(t('copy'))}</button></p>`;
 function itemCard(it) {
   const tg = (it.tags || []).map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : x === 'gift' ? 'green' : ''}">${esc(t(x))}</span>`).join('');
   let info = '';
@@ -185,7 +187,7 @@ function itemCard(it) {
   else if (it.s && it.s.armor) info = `<div class="row" style="gap:8px;align-items:baseline"><span class="big">${fmt(it.s.armor)}</span><span class="mute small">${esc(t('armorV'))}${it.s.armorLvl ? ` (+${fmt(it.s.armorLvl)} ${esc(t('perLvl'))})` : ''}</span></div>`;
   if (!info && it.from && it.from.length) info = `<p class="small" style="margin:0">${esc(t('dropFrom'))}: ${esc(it.from.slice(0, 3).map(([m]) => nm(m)).join(', '))}${it.from.length > 3 ? '…' : ''}</p>`;
   if (it.s && it.s.food) info = `<div class="dmg"><span>${esc(t('hp'))} ${fmt(it.s.food[0])}</span><span>${esc(t('st'))} ${fmt(it.s.food[1])}</span>${it.s.food[2] ? `<span>${esc(t('eitr'))} ${fmt(it.s.food[2])}</span>` : ''}</div>`;
-  return `<button type="button" class="card" data-item="${esc(it.id)}"><div class="row">${ico(it.icon, L(it.n))}<div><h3>${esc(L(it.n))}</h3>${badge(it.mod)}</div></div>${info}${tg ? `<div class="tags">${tg}</div>` : ''}</button>`;
+  return `<button type="button" class="card" data-item="${esc(it.id)}"><div class="row">${ico(it.icon, L(it.n))}<div><h3>${esc(L(it.n))}</h3>${badge(it.mod)}${pfId(it.id)}</div></div>${info}${tg ? `<div class="tags">${tg}</div>` : ''}</button>`;
 }
 function pWeapons() {
   const subs = [['all', t('all')], ['saber', t('saber')], ['rifle', t('rifle')], ['pistol', t('pistol')], ['dual', t('dual')], ['heavy', t('heavy')], ['melee', t('melee')], ['explosive', t('explosive')], ['shield', t('shield')]];
@@ -213,7 +215,8 @@ function pArmor() {
       const tags = [...new Set(ps.flatMap(p => p.tags || []))].map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : ''}">${esc(t(x))}</span>`).join('');
       const sn = D.setn[k] ? L(D.setn[k]) : k;
       return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(sn)}</h3>${badge(ps[0].mod)}</div>
-        <div class="icorow">${ps.map(p => `<button type="button" class="ico" data-item="${esc(p.id)}" title="${esc(L(p.n))}" style="cursor:pointer;padding:0">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(L(p.n))}" loading="lazy">` : '?'}</button>`).join('')}</div>
+        <div class="icorow">${ps.map(p => `<button type="button" class="ico" data-item="${esc(p.id)}" title="${esc(L(p.n) + ' · ' + p.id)}" style="cursor:pointer;padding:0">${p.icon ? `<img src="${esc(p.icon)}" alt="${esc(L(p.n))}" loading="lazy">` : '?'}</button>`).join('')}</div>
+        <div class="pfids">${ps.map(p => pfId(p.id)).join('')}</div>
         <div class="row" style="gap:8px;align-items:baseline"><span class="big">${fmt(tot)}</span><span class="mute small">${esc(t('armorV'))} · ${ps.length} ${esc(t('pieces'))}</span></div>${tags ? `<div class="tags">${tags}</div>` : ''}</div>`;
     }).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div>`;
   }
@@ -229,14 +232,14 @@ function pShips() {
     ${kinds.map(k => by(k).length ? `<h2 style="margin-top:20px">${esc(t(k))}</h2><div class="grid">${by(k).map(s => {
       const w = (s.w || []).map(([a, n]) => `<span class="tag">${n > 1 ? n + ' ' : ''}${esc(t(a))}</span>`).join('');
       const sp = s.fl ? bars([[t('speed'), s.fl.ForwardSpeed], [t('boost'), s.fl.ForwardBoostSpeed]], 125, '#5cc2ff') : '';
-      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}</div></div>${sp}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
+      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${sp}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
     }).join('')}</div>` : '').join('')}
     <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${['gorax', 'grievous'].map(k => clip(k)).join('')}</div>
   </div></section>`;
 }
 function mobCard(m, sub) {
   const ini = L(m.n).replace(/^(The|El|La|Los|Las)\s+/, '')[0];
-  return `<button type="button" class="card mob" data-mob="${esc(m.id)}"><span class="av"${m.boss ? ' style="background:#3a1611;color:#ffb3a6"' : ''}>${esc(ini)}</span><div class="tx"><h3>${esc(L(m.n))}</h3><p>${sub}</p></div><span class="hp">${fmt(m.hp)}</span></button>`;
+  return `<button type="button" class="card mob" data-mob="${esc(m.id)}"><span class="av"${m.boss ? ' style="background:#3a1611;color:#ffb3a6"' : ''}>${esc(ini)}</span><div class="tx"><h3>${esc(L(m.n))}</h3><p>${sub}</p>${pfId(m.id)}</div><span class="hp">${fmt(m.hp)}</span></button>`;
 }
 function openMob(id) {
   const m = D.mobs.find(x => x.id === id) || D.chars.find(x => x.id === id); if (!m) return;
@@ -245,7 +248,7 @@ function openMob(id) {
   if (m.spd) kv.push([t('runspd'), fmt(m.spd) + ' m/s']);
   if (m.f) kv.push([t('mod') === 'Mod' ? (lang === 'es' ? 'Facción' : 'Faction') : '', L(D.fac[m.f])]);
   if (m.wp) kv.push([t('weapon'), nm(m.wp)]);
-  document.getElementById('mBody').innerHTML = `<div class="row" style="margin-right:44px"><span class="av" style="width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font:700 28px var(--hd);background:#1d2430">${esc(L(m.n)[0])}</span><div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(m.n))}</h2>${badge('mobs')}${m.boss ? ` <span class="tag red">${esc(t('boss'))}</span>` : ''}</div></div>
+  document.getElementById('mBody').innerHTML = `<div class="row" style="margin-right:44px"><span class="av" style="width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font:700 28px var(--hd);background:#1d2430">${esc(L(m.n)[0])}</span><div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(m.n))}</h2>${badge('mobs')}${m.boss ? ` <span class="tag red">${esc(t('boss'))}</span>` : ''}</div></div>${pfLine(m.id)}
     <div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
     ${m.atk ? `<h3>${esc(t('attacks'))}</h3><div class="dmg" style="margin-bottom:12px">${m.atk.map(([n, v]) => `<span>${esc(L(n))} ${fmt(v)}</span>`).join('')}</div>` : ''}
     ${m.drops ? `<h3>${esc(t('drops'))}</h3><div class="recipe" style="margin-bottom:12px">${m.drops.map(([d, c, q]) => `<span>${iconOf(d) ? `<img src="${esc(iconOf(d))}" alt="">` : '<i class="nx"></i>'}${esc(nm(d))}${q ? ` ×${esc(q)}` : ''} · ${c}%</span>`).join('')}</div>` : ''}
@@ -281,7 +284,7 @@ function pMobs() {
   if (state.mtab === 'bosses') {
     body = `<div class="grid lg">${V.bosses.map(b => {
       const m = D.mobs.find(x => x.id === b.id) || D.chars.find(x => x.id === b.id);
-      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(m.hp)} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p><p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}${m ? `<button type="button" class="chip" data-mob="${esc(b.id)}" style="align-self:flex-start">${esc(lang === 'es' ? 'Ver ficha y botín' : 'Stats and loot')}</button>` : ''}</div>`;
+      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(m.hp)} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p>${pfId(b.id)}<p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}${m ? `<button type="button" class="chip" data-mob="${esc(b.id)}" style="align-self:flex-start">${esc(lang === 'es' ? 'Ver ficha y botín' : 'Stats and loot')}</button>` : ''}</div>`;
     }).join('')}</div>`;
   } else if (state.mtab === 'creatures') {
     const g = [['people', t('people')], ['beast', t('beast')], ['droid', t('droids')]];
@@ -340,7 +343,7 @@ function pBuild() {
   const list = D.pieces.filter(p => p.c.en === cur && match(p));
   return `<section class="band"><div class="wrap">${head(t('build'), t('buildLead'), filterBox())}
     ${chips(cats.map(c => [c.en, L(c)]), cur, 'bcat')}
-    <div class="grid sm">${list.map(p => `<button type="button" class="card" data-item="${esc(p.id)}"><div class="row">${ico(p.icon, L(p.n))}<div><h3 style="font-size:16px">${esc(L(p.n))}</h3>${badge(p.mod)}</div></div></button>`).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div></div></section>`;
+    <div class="grid sm">${list.map(p => `<button type="button" class="card" data-item="${esc(p.id)}"><div class="row">${ico(p.icon, L(p.n))}<div><h3 style="font-size:16px">${esc(L(p.n))}</h3>${badge(p.mod)}${pfId(p.id)}</div></div></button>`).join('') || `<p class="empty">${esc(t('none'))}</p>`}</div></div></section>`;
 }
 function pItems() {
   const groups = [['material', t('material')], ['shipparts', t('shipparts')], ['ammo', t('ammo')], ['foods', t('foods')], ['meat', t('meat')], ['trophy', t('trophy')], ['credit', t('credit')]];
@@ -402,7 +405,7 @@ function openItem(id) {
   const tags = (it.tags || []).map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : ''}">${esc(t(x))}</span>`).join('');
   const st = it.st ? `<p class="small"><b>${esc(t('station'))}:</b> ${esc(L(it.st))}${it.st.lvl ? ` · ${esc(t('lvl'))} ${it.st.lvl}` : ''}</p>` : '';
   document.getElementById('mBody').innerHTML = `
-    <div class="row" style="margin-right:44px">${ico(it.icon, L(it.n), 'lg')}<div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(it.n))}</h2>${badge(it.mod)}</div></div>
+    <div class="row" style="margin-right:44px">${ico(it.icon, L(it.n), 'lg')}<div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(it.n))}</h2>${badge(it.mod)}</div></div>${pfLine(it.id)}
     ${L(it.d) ? `<p style="margin-top:14px;color:#cfd6e1">${esc(L(it.d))}</p>` : ''}
     ${s.dmg ? `<div class="dmg" style="margin:10px 0">${dmgTags(it)}</div>` : ''}
     ${kv.length ? `<div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : ''}
@@ -480,9 +483,22 @@ function applyLang() {
   route();
 }
 
+function copyId(btn) {
+  const v = btn.dataset.copy;
+  const done = ok => { btn.textContent = t(ok ? 'copied' : 'copyFail'); btn.classList.toggle('ok', ok); clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = t('copy'); btn.classList.remove('ok'); }, 1600); };
+  const fallback = () => {
+    let ok = false;
+    try { const ta = document.createElement('textarea'); ta.value = v; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (er) { ok = false; }
+    if (!ok) { const c = btn.parentNode.querySelector('.pfc'); if (c) { try { const r = document.createRange(); r.selectNodeContents(c); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (er) {} } }
+    done(ok);
+  };
+  try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(() => done(true), fallback); else fallback(); } catch (er) { fallback(); }
+}
 document.addEventListener('click', e => {
   const fl = e.target.closest('.flag');
   if (fl) { lang = fl.dataset.lang; try { localStorage.setItem('vor-lang', lang); } catch (er) {} lastRoute = null; applyLang(); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copyId(cp); return; }
   const ch = e.target.closest('[data-chip]');
   if (ch) { state[ch.dataset.chip] = ch.dataset.v; rerender(); return; }
   const it = e.target.closest('[data-item]');
