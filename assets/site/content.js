@@ -93,16 +93,16 @@ paths: [
     skills: 'Swords, Crossbows, Knives, Polearms, Blocking', custom: ['arsenal', 'jetpack'],
     gift: { es: 'La armadura de expósito (casco, peto y piernas; viene con la expansión de armaduras).', en: 'The foundling armor (helmet, chest and legs; it comes with the armor expansion).' },
     abil: [
-      ['B (mantener)', { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' }, { es: '100 de fuego por segundo en un cono de 6 m, hasta 5 objetivos, ignora el 30 % de la armadura. 10 de aguante por segundo; se recalienta a los 4 s. Necesita un peto mandaloriano.', en: '100 fire per second in a 6 m cone, up to 5 targets, ignores 30% of armor. 10 stamina per second; overheats after 4 s. Needs a Mandalorian chestplate.' }],
+      ['B (mantener)', { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' }, { es: '100 de fuego por segundo en un cono de 6 m, hasta 5 objetivos, ignora el 30 % de la armadura. 10 de aguante por segundo; se recalienta a los 4 s. Necesita un peto mandaloriano.', en: '100 fire per second in a 6 m cone, up to 5 targets, ignores 30% of armor. 10 stamina per second; overheats after 4 s. Needs a Mandalorian chestplate.' }, 'mando-flame'],
       ['V (con jetpack)', { es: 'Misil rastreador', en: 'Homing missile' }, { es: 'Se fija a 40 m: 300 contundente + 150 de fuego en 4,5 m. Cada 2,5 minutos.', en: 'Locks at 40 m: 300 blunt + 150 fire over 4.5 m. Every 2.5 minutes.' }],
-      ['Z', { es: 'Pájaros silbadores', en: 'Whistling birds' }, { es: '8 mini misiles de 12 de daño repartidos entre hasta 6 enemigos a 30 m. Cada 25 s.', en: '8 mini missiles of 12 damage spread over up to 6 enemies within 30 m. Every 25 s.' }, 'mando-arsenal']
+      ['Z', { es: 'Pájaros silbadores', en: 'Whistling birds' }, { es: '8 mini misiles de 12 de daño repartidos entre hasta 6 enemigos a 30 m. Cada 25 s.', en: '8 mini missiles of 12 damage spread over up to 6 enemies within 30 m. Every 25 s.' }, 'mando-birds']
     ],
     pass: [
       { es: 'Beskar: cada pieza mandaloriana quita un 17 % del daño de los sables (51 % con casco, peto y piernas). Bloqueando con beskar pasa solo un cuarto.', en: "Beskar: each Mandalorian piece removes 17% of lightsaber damage (51% with helmet, chest and legs). Blocking in beskar lets only a quarter through." },
       { es: 'El Sable Oscuro: quien lo tiene es el Mand\'alor. Los mandalorianos a 15 m pegan un 12 % más.', en: "The Darksaber: whoever holds it is the Mand'alor. Mandalorians within 15 m hit 12% harder." },
       { es: 'Puede construir las piezas de la Forja mandaloriana (mod de construcción).', en: 'Can build the Mandalorian Forge pieces (building mod).' }
     ],
-    clips: ['flamethrower', 'mando-elder'] },
+    clips: ['mando-arsenal', 'mando-elder'] },
   { id: 'hunter', emblem: 'assets/paths/bountyhunter.png', color: '#e0973c', icon: 'Bobafetcasco', mods: ['core'],
     n: { es: 'Cazarrecompensas', en: 'Bounty Hunter' },
     tag: { es: 'Rastreadores a sueldo. Ningún objetivo escapa.', en: 'Trackers for hire. No target escapes.' },
@@ -370,7 +370,6 @@ clips: {
   'saber-throw': { es: 'Lanzar el sable', en: 'Saber throw' },
   'saber-form': { es: 'Forma de combate con estela', en: 'Combat form with trail' },
   'saber-clash': { es: 'Choque de sables', en: 'Saber lock' },
-  'flamethrower': { es: 'Lanzallamas mandaloriano', en: 'Mandalorian flamethrower' },
   'kyber-ritual': { es: 'Ritual kyber', en: 'Kyber ritual' },
   'med-station': { es: 'Estación médica', en: 'Medical station' },
   'scope': { es: 'Mira de rifle', en: 'Rifle scope' },
@@ -395,6 +394,8 @@ clips: {
   'force-choke': { es: 'Estrangulamiento de Vader', en: "Vader's Force choke" },
   'sith-lightning': { es: 'Relámpagos de la Fuerza', en: 'Force lightning' },
   'mando-arsenal': { es: 'Lanzallamas y pájaros silbadores', en: 'Flamethrower and whistling birds' },
+  'mando-flame': { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' },
+  'mando-birds': { es: 'Pájaros silbadores', en: 'Whistling birds' },
   'mando-elder': { es: 'Lanzallamas y misiles contra The Elder', en: 'Flamethrower and missiles vs The Elder' },
   'geonosis-clones': { es: 'Clones y cañoneras en Geonosis', en: 'Clones and gunships on Geonosis' },
   'lightning-vs-saber': { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
