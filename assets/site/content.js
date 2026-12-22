@@ -74,7 +74,7 @@ paths: [
     gift: { es: 'Cristal kyber blanco (el ritual lo sangra a rojo) y un mango de sable de entrenamiento.', en: 'A white kyber crystal (the ritual bleeds it red) and a training saber hilt.' },
     abil: [
       ['V / Shift+V', { es: 'Empujón y atracción', en: 'Push and pull' }, { es: 'Igual que los Jedi: 20 de Fuerza cada uno, 10 m y 14 m.', en: 'Same as the Jedi: 20 Force each, 10 m and 14 m.' }],
-      ['B (mantener)', { es: 'Relámpagos de la Fuerza', en: 'Force Lightning' }, { es: '20 de Fuerza por segundo, 12 m, hasta 3 objetivos, 90 de daño por segundo que ignora el 40 % de la armadura (x2 con La Fuerza 100). Con La Fuerza 50 evolucionan: +25 % de daño y un objetivo más.', en: '20 Force per second, 12 m, up to 3 targets, 90 damage per second ignoring 40% of armor (x2 at The Force 100). At The Force 50 they evolve: +25% damage and one more target.' }],
+      ['B (mantener)', { es: 'Relámpagos de la Fuerza', en: 'Force Lightning' }, { es: '20 de Fuerza por segundo, 12 m, hasta 3 objetivos, 90 de daño por segundo que ignora el 40 % de la armadura (x2 con La Fuerza 100). Con La Fuerza 50 evolucionan: +25 % de daño y un objetivo más.', en: '20 Force per second, 12 m, up to 3 targets, 90 damage per second ignoring 40% of armor (x2 at The Force 100). At The Force 50 they evolve: +25% damage and one more target.' }, 'sith-lightning'],
       ['Z (mantener)', { es: 'Estrangulamiento', en: 'Force Choke' }, { es: 'Solo con el traje completo de Darth Vader: 14 de daño por segundo hasta 3,5 s, a 12 m. Espera de 18 s.', en: "Only in Darth Vader's full suit: 14 damage per second for up to 3.5 s, at 12 m. 18 s cooldown." }, 'force-choke'],
       ['Clic izq. + central', { es: 'Lanzar el sable', en: 'Saber throw' }, { es: '25 de aguante + 10 de Fuerza, 20 m de ida y vuelta.', en: '25 stamina + 10 Force, 20 m out and back.' }],
       ['Bloquear', { es: 'Desviar disparos', en: 'Deflect bolts' }, { es: 'Como los Jedi: bloquear con sable devuelve los disparos.', en: 'Like the Jedi: blocking with a saber sends bolts back.' }],
@@ -95,14 +95,14 @@ paths: [
     abil: [
       ['B (mantener)', { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' }, { es: '100 de fuego por segundo en un cono de 6 m, hasta 5 objetivos, ignora el 30 % de la armadura. 10 de aguante por segundo; se recalienta a los 4 s. Necesita un peto mandaloriano.', en: '100 fire per second in a 6 m cone, up to 5 targets, ignores 30% of armor. 10 stamina per second; overheats after 4 s. Needs a Mandalorian chestplate.' }],
       ['V (con jetpack)', { es: 'Misil rastreador', en: 'Homing missile' }, { es: 'Se fija a 40 m: 300 contundente + 150 de fuego en 4,5 m. Cada 2,5 minutos.', en: 'Locks at 40 m: 300 blunt + 150 fire over 4.5 m. Every 2.5 minutes.' }],
-      ['Z', { es: 'Pájaros silbadores', en: 'Whistling birds' }, { es: '8 mini misiles de 12 de daño repartidos entre hasta 6 enemigos a 30 m. Cada 25 s.', en: '8 mini missiles of 12 damage spread over up to 6 enemies within 30 m. Every 25 s.' }]
+      ['Z', { es: 'Pájaros silbadores', en: 'Whistling birds' }, { es: '8 mini misiles de 12 de daño repartidos entre hasta 6 enemigos a 30 m. Cada 25 s.', en: '8 mini missiles of 12 damage spread over up to 6 enemies within 30 m. Every 25 s.' }, 'mando-arsenal']
     ],
     pass: [
       { es: 'Beskar: cada pieza mandaloriana quita un 17 % del daño de los sables (51 % con casco, peto y piernas). Bloqueando con beskar pasa solo un cuarto.', en: "Beskar: each Mandalorian piece removes 17% of lightsaber damage (51% with helmet, chest and legs). Blocking in beskar lets only a quarter through." },
       { es: 'El Sable Oscuro: quien lo tiene es el Mand\'alor. Los mandalorianos a 15 m pegan un 12 % más.', en: "The Darksaber: whoever holds it is the Mand'alor. Mandalorians within 15 m hit 12% harder." },
       { es: 'Puede construir las piezas de la Forja mandaloriana (mod de construcción).', en: 'Can build the Mandalorian Forge pieces (building mod).' }
     ],
-    clips: ['flamethrower'] },
+    clips: ['flamethrower', 'mando-elder'] },
   { id: 'hunter', emblem: 'assets/paths/bountyhunter.png', color: '#e0973c', icon: 'Bobafetcasco', mods: ['core'],
     n: { es: 'Cazarrecompensas', en: 'Bounty Hunter' },
     tag: { es: 'Rastreadores a sueldo. Ningún objetivo escapa.', en: 'Trackers for hire. No target escapes.' },
@@ -154,7 +154,7 @@ paths: [
       { es: '¡Sí, señor!: con armadura clon completa, tú y tus aliados cerca pegan un 10 % más y recuperan aguante más rápido.', en: 'Yes sir!: in full clone armor, you and nearby allies hit 10% harder and recover stamina faster.' },
       { es: 'Usa la línea de ensamblaje clon de Kamino y puede construir la Fábrica clon.', en: "Uses Kamino's clone assembly line and can build the Clone Factory." }
     ],
-    clips: ['clones'] },
+    clips: ['clones', 'geonosis-clones'] },
   { id: 'imperial', emblem: 'assets/paths/imperial.png', color: '#9aa2ad', icon: 'Cascostromtrooper', mods: ['core'],
     n: { es: 'Ejército Imperial', en: 'Imperial Army' },
     tag: { es: 'La mano de hierro del Imperio Galáctico.', en: 'The iron fist of the Galactic Empire.' },
@@ -246,7 +246,7 @@ mech: [
          en: ['They need energy batteries. Shift + Space to turn on, Ctrl + Space to turn off and Ctrl to descend.',
               'The Jetpack proficiency skill rises while flying: up to 20% more speed and 25% fewer batteries.',
               'Mandalorians with a jetpack fire homing missiles (V).'] } },
-  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' },
+  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' }, clip: 'laat',
     b: { es: ['F cambia entre tierra y vuelo, R sube, Ctrl baja y Shift + W da turbo. La cámara apunta la nave.',
               'Clic izquierdo dispara los cañones láser y clic derecho lanza misiles rastreadores (las naves que los tienen). H enciende el escudo: absorbe 10 000 de daño y se recarga en 3 minutos.',
               'Bengalas contra misiles, bombas (LAAT/i y Slave I), embestidas con la moto, armas de iones y subsistemas que se dañan por separado. Los choques hacen daño según la velocidad.',
@@ -306,7 +306,7 @@ mech: [
               'Cerradura biométrica (L): registra tu huella en tus naves y en puertas, cofres, estaciones, portales o camas.'],
          en: ['Holonet (comlink implant): T marks a spot for your group, holding T sends an SOS. Your ships stay on the map.',
               'Biometric lock (L): registers your fingerprint on your ships and on doors, chests, stations, portals or beds.'] } },
-  { id: 'tanque', mod: 'core', n: { es: 'Tanque neuronal y estación médica', en: 'Neural tank and medical station' }, clip: 'med-station',
+  { id: 'tanque', mod: 'core', n: { es: 'Tanque neuronal y estación médica', en: 'Neural tank and medical station' }, clip: 'neural-tank',
     b: { es: ['Tu primera elección de camino es gratis; después el camino queda bloqueado y solo el tanque neuronal lo reinicia: 60 s dentro, 10 baterías, pierdes el 50 % de las habilidades y olvidas parte del mapa.',
               'Estación médica: te acuestas (1 batería), el droide te escanea y sales curado con Tratamiento de bacta (10 min: +15 de armadura, +50 % de regeneración).'],
          en: ['Your first path choice is free; after that the path is locked and only the neural tank resets it: 60 s inside, 10 batteries, you lose 50% of your skills and forget part of the map.',
@@ -316,7 +316,7 @@ mech: [
               'Al pagar se usa lo que tengas y se da vuelto, como en una tienda.'],
          en: ['With the building mod, everything that costs coins uses credits: 100 coins = 1 bronze credit, 100 bronze = 1 silver and 100 silver = 1 gold.',
               'Paying uses what you carry and gives change, like a shop.'] } },
-  { id: 'hiperespacio', mod: 'worlds', n: { es: 'Hiperespacio y planetas', en: 'Hyperspace and planets' },
+  { id: 'hiperespacio', mod: 'worlds', n: { es: 'Hiperespacio y planetas', en: 'Hyperspace and planets' }, clip: 'hyperspace',
     b: { es: ['U abre el mapa galáctico: elige un planeta y la nave salta al hiperespacio (3 a 16 s según la distancia). Las motos y speeders no tienen hipermotor.',
               'Cada planeta trae su clima, minerales, fauna, recolectables y lugares famosos con guarniciones; muchos tienen mazmorras y cuevas.'],
          en: ['U opens the galaxy map: pick a planet and the ship jumps to hyperspace (3 to 16 s depending on distance). Speeder bikes have no hyperdrive.',
@@ -343,7 +343,7 @@ games: [
   { id: 'forceclash', n: { es: 'Choque de Fuerza', en: 'Force clash' },
     d: { es: 'Dos usuarios de la Fuerza se empujan casi a la vez (0,7 s): los empujes chocan en el medio. Gana el que aprieta CLIC DERECHO más rápido; el perdedor sale volando.',
          en: 'Two Force users push each other almost at once (0.7 s): the pushes collide in the middle. Whoever mashes RIGHT CLICK faster wins; the loser goes flying.' } },
-  { id: 'lightning', n: { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
+  { id: 'lightning', clip: 'lightning-vs-saber', n: { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
     d: { es: 'Un Jedi bloquea los relámpagos de un Sith con su sable (o lo empuja mientras lo electrocutan) y empieza el pulso: los dos aprietan clic izquierdo.',
          en: 'A Jedi blocks a Sith\'s lightning with a saber (or pushes them while being shocked) and the struggle begins: both mash left click.' } },
   { id: 'cargo', n: { es: 'Cargamentos de Jabba', en: "Jabba's cargo runs" },
@@ -392,18 +392,40 @@ clips: {
   'thermal-vision': { es: 'Visión térmica (set de Bossk)', en: 'Heat vision (Bossk\'s set)' },
   'hunter-net-droid': { es: 'Red de captura y droide rastreador', en: 'Capture net and tracker droid' },
   'form-juyo': { es: 'Forma VII · Juyo', en: 'Form VII · Juyo' },
-  'force-choke': { es: 'Estrangulamiento de Vader', en: "Vader's Force choke" }
+  'force-choke': { es: 'Estrangulamiento de Vader', en: "Vader's Force choke" },
+  'sith-lightning': { es: 'Relámpagos de la Fuerza', en: 'Force lightning' },
+  'mando-arsenal': { es: 'Lanzallamas y pájaros silbadores', en: 'Flamethrower and whistling birds' },
+  'mando-elder': { es: 'Lanzallamas y misiles contra The Elder', en: 'Flamethrower and missiles vs The Elder' },
+  'geonosis-clones': { es: 'Clones y cañoneras en Geonosis', en: 'Clones and gunships on Geonosis' },
+  'lightning-vs-saber': { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
+  'neural-tank': { es: 'Tanque neuronal', en: 'Neural tank' },
+  'laat': { es: 'Volando en la cañonera LAAT/i', en: 'Flying the LAAT/i gunship' },
+  'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
+  'tyranus': { es: 'Contra Darth Tyranus', en: 'Fighting Darth Tyranus' },
+  'geonosis-hive': { es: 'La Gran Colmena de Geonosis', en: 'The Great Hive of Geonosis' },
+  'sarlacc-eat': { es: 'Tragado por el sarlacc', en: 'Swallowed by the sarlacc' },
+  'gorax-grab': { es: 'El gorax te agarra y te lanza', en: 'The gorax grabs and throws you' },
+  'ventress': { es: 'Contra Asajj Ventress', en: 'Fighting Asajj Ventress' },
+  'tatooine-sith': { es: 'Un Sith en un pueblo de Tatooine', en: 'A Sith in a Tatooine town' }
 },
 
 bosses: [
   { id: 'STA_Mitosaurio', where: 'Mandalore', d: { es: 'Súper jefe de 21,7 m que duerme en su cubil bajo la Fragua de Sundari. Coletazo de 13 m alrededor.', en: 'A 21.7 m super boss sleeping in its den under the Sundari Forge. A 13 m tail sweep all around.' } },
   { id: 'STA_Grievous', where: 'Dathomir', clip: 'grievous', d: { es: 'El cíborg de 4 brazos y 4 sables, con 4 MagnaGuardias, en su puesto de mando junto a la Fortaleza de las Hermanas.', en: 'The four-armed cyborg with four sabers and 4 MagnaGuards, in his command post next to the Sisters\' stronghold.' } },
-  { id: 'STA_Gorax', where: 'Endor', clip: 'gorax', d: { es: 'Un gigante peludo de 8,5 m que vive cerca de la aldea ewok, agarra y lanza rocas.', en: 'An 8.5 m hairy giant living near the Ewok village; it grabs and throws rocks.' } },
-  { id: 'STA_DARTHTYRANUS', where: 'Geonosis', d: { es: 'El Conde Dooku en su hangar secreto bajo la Arena de Petranaki.', en: 'Count Dooku in his secret hangar under the Petranaki Arena.' } },
+  { id: 'STA_Gorax', where: 'Endor', clip: 'gorax-grab', d: { es: 'Un gigante peludo de 8,5 m que vive cerca de la aldea ewok, agarra y lanza rocas.', en: 'An 8.5 m hairy giant living near the Ewok village; it grabs and throws rocks.' } },
+  { id: 'STA_DARTHTYRANUS', where: 'Geonosis', clip: 'tyranus', d: { es: 'El Conde Dooku en su hangar secreto bajo la Arena de Petranaki.', en: 'Count Dooku in his secret hangar under the Petranaki Arena.' } },
   { id: 'STA_ClonePalpatine', where: 'Coruscant', d: { es: 'En el Senado es el Canciller Palpatine; el primer golpe lo revela como Darth Sidious.', en: 'In the Senate he is Chancellor Palpatine; the first hit reveals Darth Sidious.' } },
-  { id: 'STA_ReinaGeonosis', where: 'Geonosis', d: { es: 'La reina de la Gran Colmena pone huevos de los que nacen geonosianos. No se puede matar.', en: 'The Great Hive queen lays eggs that hatch Geonosians. She cannot be killed.' } },
-  { id: 'STA_Sarlacc', where: 'Tatooine · Felucia', clip: 'sarlacc', d: { es: 'El pozo del desierto que traga a quien se acerque.', en: 'The desert pit that swallows whoever gets close.' } },
-  { id: 'STA_Rancor', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } }
+  { id: 'STA_ReinaGeonosis', where: 'Geonosis', clip: 'geonosis-hive', d: { es: 'La reina de la Gran Colmena pone huevos de los que nacen geonosianos. No se puede matar.', en: 'The Great Hive queen lays eggs that hatch Geonosians. She cannot be killed.' } },
+  { id: 'STA_Sarlacc', where: 'Tatooine · Felucia', clip: 'sarlacc-eat', d: { es: 'El pozo del desierto que traga a quien se acerque.', en: 'The desert pit that swallows whoever gets close.' } },
+  { id: 'STA_Rancor', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } },
+  { id: 'STA_AsajjVentress', where: 'Dathomir', clip: 'ventress', d: { es: 'La asesina de Dathomir entrenada por Dooku, con sus dos sables curvos, en los bosques de las Hermanas de la Noche.', en: 'The Dathomirian assassin trained by Dooku, with her two curved sabers, in the Nightsisters\' forests.' } }
 ],
+
+planetClips: {
+  tatooine: ['tatooine-sith', 'sarlacc-eat'],
+  geonosis: ['geonosis-clones', 'geonosis-hive', 'tyranus'],
+  endor: ['gorax-grab'],
+  dathomir: ['ventress', 'grievous']
+},
 
 };

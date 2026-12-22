@@ -311,6 +311,7 @@ function pPlanet(id) {
     <p><a href="#planetas">← ${esc(t('back'))}</a></p>
     <div class="pathhead"><img src="${p.img}" alt="" style="width:150px;height:150px"><div><h1>${esc(p.n)}</h1><p class="mute" style="font-size:18px;max-width:720px">${esc(L(p.d))}</p><div class="tags">${badge('worlds')}</div></div></div>
     <div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>
+    ${(V.planetClips || {})[p.id] ? `<h2 style="margin-top:26px">${esc(t('clips'))}</h2><div class="gal">${V.planetClips[p.id].map(k => clip(k)).join('')}</div>` : ''}
     ${p.senate ? `<p class="note"><b>${esc(t('senate'))}:</b> ${esc(t('price'))} ${fmt(p.senate[0])} · ${esc(t('income'))} ${fmt(p.senate[1])} · ${esc(t('upkeep'))} ${fmt(p.senate[2])}</p>` : ''}
   </div></section>
   <section class="band alt"><div class="wrap cols">
