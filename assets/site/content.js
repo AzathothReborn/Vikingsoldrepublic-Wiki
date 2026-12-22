@@ -413,6 +413,7 @@ clips: {
   'ship-yv666': { es: 'YV-666: vuelo, escudo y vista desde la cabina', en: 'YV-666: flight, shield and cockpit view' },
   'space-battle': { es: 'Combate espacial: caza TIE contra un Ala-X, con misiles y bengalas', en: 'Space combat: TIE fighter vs an X-wing, with missiles and flares' },
   'ship-tie': { es: 'Caza TIE en el espacio: escudo, misil entrante y bengalas', en: 'TIE fighter in space: shield, incoming missile and flares' },
+  'ship-tie-flight': { es: 'Caza TIE: del suelo al aire, cabina y disparos', en: 'TIE fighter: from the ground to the air, cockpit and shots' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
   'tyranus': { es: 'Contra Darth Tyranus', en: 'Fighting Darth Tyranus' },
   'geonosis-hive': { es: 'La Gran Colmena de Geonosis', en: 'The Great Hive of Geonosis' },
@@ -423,16 +424,48 @@ clips: {
 },
 
 bosses: [
-  { id: 'STA_Mitosaurio', where: 'Mandalore', d: { es: 'Súper jefe de 21,7 m que duerme en su cubil bajo la Fragua de Sundari. Coletazo de 13 m alrededor.', en: 'A 21.7 m super boss sleeping in its den under the Sundari Forge. A 13 m tail sweep all around.' } },
-  { id: 'STA_Grievous', where: 'Dathomir', clip: 'grievous', d: { es: 'El cíborg de 4 brazos y 4 sables, con 4 MagnaGuardias, en su puesto de mando junto a la Fortaleza de las Hermanas.', en: 'The four-armed cyborg with four sabers and 4 MagnaGuards, in his command post next to the Sisters\' stronghold.' } },
-  { id: 'STA_Gorax', where: 'Endor', clip: 'gorax-grab', d: { es: 'Un gigante peludo de 8,5 m que vive cerca de la aldea ewok, agarra y lanza rocas.', en: 'An 8.5 m hairy giant living near the Ewok village; it grabs and throws rocks.' } },
-  { id: 'STA_DARTHTYRANUS', where: 'Geonosis', clip: 'tyranus', d: { es: 'El Conde Dooku en su hangar secreto bajo la Arena de Petranaki.', en: 'Count Dooku in his secret hangar under the Petranaki Arena.' } },
-  { id: 'STA_ClonePalpatine', where: 'Coruscant', d: { es: 'En el Senado es el Canciller Palpatine; el primer golpe lo revela como Darth Sidious.', en: 'In the Senate he is Chancellor Palpatine; the first hit reveals Darth Sidious.' } },
-  { id: 'STA_ReinaGeonosis', where: 'Geonosis', clip: 'geonosis-hive', d: { es: 'La reina de la Gran Colmena pone huevos de los que nacen geonosianos. No se puede matar.', en: 'The Great Hive queen lays eggs that hatch Geonosians. She cannot be killed.' } },
-  { id: 'STA_Sarlacc', where: 'Tatooine · Felucia', clip: 'sarlacc-eat', d: { es: 'El pozo del desierto que traga a quien se acerque.', en: 'The desert pit that swallows whoever gets close.' } },
-  { id: 'STA_Rancor', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } },
-  { id: 'STA_AsajjVentress', where: 'Dathomir', clip: 'ventress', d: { es: 'La asesina de Dathomir entrenada por Dooku, con sus dos sables curvos, en los bosques de las Hermanas de la Noche.', en: 'The Dathomirian assassin trained by Dooku, with her two curved sabers, in the Nightsisters\' forests.' } }
+  { id: 'STA_Mitosaurio', g: 'beast', where: 'Mandalore', d: { es: 'Súper jefe de 21,7 m que duerme en su cubil bajo la Fragua de Sundari. Coletazo de 13 m alrededor.', en: 'A 21.7 m super boss sleeping in its den under the Sundari Forge. A 13 m tail sweep all around.' } },
+  { id: 'STA_Grievous', g: 'char', where: 'Dathomir', clip: 'grievous', d: { es: 'El cíborg de 4 brazos y 4 sables, con 4 MagnaGuardias, en su puesto de mando junto a la Fortaleza de las Hermanas.', en: 'The four-armed cyborg with four sabers and 4 MagnaGuards, in his command post next to the Sisters\' stronghold.' } },
+  { id: 'STA_Gorax', g: 'beast', where: 'Endor', clip: 'gorax-grab', d: { es: 'Un gigante peludo de 8,5 m que vive cerca de la aldea ewok, agarra y lanza rocas.', en: 'An 8.5 m hairy giant living near the Ewok village; it grabs and throws rocks.' } },
+  { id: 'STA_DARTHTYRANUS', g: 'char', where: 'Geonosis', clip: 'tyranus', d: { es: 'El Conde Dooku en su hangar secreto bajo la Arena de Petranaki.', en: 'Count Dooku in his secret hangar under the Petranaki Arena.' } },
+  { id: 'STA_ClonePalpatine', g: 'char', where: 'Coruscant · Exegol · Dromund Kaas', d: { es: 'En el Senado es el Canciller Palpatine; el primer golpe lo revela como Darth Sidious.', en: 'In the Senate he is Chancellor Palpatine; the first hit reveals Darth Sidious.' } },
+  { id: 'STA_ReinaGeonosis', g: 'beast', where: 'Geonosis', clip: 'geonosis-hive', d: { es: 'La reina de la Gran Colmena pone huevos de los que nacen geonosianos. No se puede matar.', en: 'The Great Hive queen lays eggs that hatch Geonosians. She cannot be killed.' } },
+  { id: 'STA_Sarlacc', g: 'beast', where: 'Tatooine · Felucia', clip: 'sarlacc-eat', d: { es: 'El pozo del desierto que traga a quien se acerque.', en: 'The desert pit that swallows whoever gets close.' } },
+  { id: 'STA_Rancor', g: 'beast', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } },
+  { id: 'STA_AsajjVentress', g: 'char', where: 'Dathomir', clip: 'ventress', d: { es: 'La asesina de Dathomir entrenada por Dooku, con sus dos sables curvos, en los bosques de las Hermanas de la Noche.', en: 'The Dathomirian assassin trained by Dooku, with her two curved sabers, in the Nightsisters\' forests.' } },
+  { id: 'STA_WAMPA', g: 'beast', where: 'Hoth', d: { es: 'La bestia de las nieves vive en la Cueva del wampa, a veces con otros wampas y murciélagos.', en: 'The snow beast lives in the Wampa Cave, sometimes with other wampas and bats.' } },
+  { id: 'STA_Acklay', g: 'beast', where: 'Felucia · Geonosis', d: { es: 'El depredador de seis patas con garras de mantis, el mismo de la arena de Geonosis.', en: 'The six-legged predator with mantis claws, the same one from the Geonosis arena.' } },
+  { id: 'STA_HomingSpider', g: 'beast', where: 'Geonosis', d: { es: 'El gran droide araña de la Tecno Unión, de cuatro patas y cañón en el vientre.', en: 'The Techno Union\'s big four-legged spider droid, with a cannon under its body.' } },
+  { id: 'STA_RakghoulKing', g: 'beast', where: 'Dromund Kaas', d: { es: 'El rey de los rakghouls, los mutantes que contagian la plaga rakghoul.', en: 'The king of the rakghouls, the mutants that spread the rakghoul plague.' } },
+  { id: 'STA_VixianMauler', g: 'beast', where: 'Felucia', d: { es: 'Una bestia enorme de las selvas de hongos de Felucia.', en: 'A huge beast from the fungus jungles of Felucia.' } },
+  { id: 'STA_CloneVader', g: 'char', where: 'Mustafar · Scarif · Endor · Eadu · Lothal', d: { es: 'El Lord Sith de armadura negra. Puede soltar su sable y su armadura con capa.', en: 'The Sith Lord in black armor. He can drop his saber and his armor with cape.' } },
+  { id: 'STA_CloneRevan', g: 'char', where: 'Korriban · Dromund Kaas · Malachor', d: { es: 'El Lord Sith de la Antigua República, con su máscara. Puede soltar sus sables y su armadura.', en: 'The Old Republic Sith Lord, with his mask. He can drop his sabers and his armor.' } },
+  { id: 'STA_DARTHSION', g: 'char', where: 'Korriban', d: { es: 'El Lord Sith que se mantiene vivo con puro odio, en el Valle de los Señores Oscuros.', en: 'The Sith Lord kept alive by pure hatred, in the Valley of the Dark Lords.' } },
+  { id: 'STA_CloneMaul', g: 'char', where: 'Dathomir · Mandalore · Korriban', d: { es: 'El zabrak del sable doble rojo. Puede soltar su sable y su armadura.', en: 'The Zabrak with the red double saber. He can drop his saber and his armor.' } },
+  { id: 'STA_CloneKylo', g: 'char', where: 'Exegol · Korriban · Mustafar', d: { es: 'El líder de los Caballeros de Ren, con su sable en cruz. Puede soltar su casco.', en: 'The leader of the Knights of Ren, with his crossguard saber. He can drop his helmet.' } },
+  { id: 'STA_CloneSavage', g: 'char', where: 'Dathomir · Korriban', d: { es: 'El hermano de Maul, con sable doble rojo.', en: 'Maul\'s brother, with a red double saber.' } },
+  { id: 'STA_CloneNightsisterMother', g: 'char', where: 'Dathomir', d: { es: 'La líder de las Hermanas de la Noche. Si matas a más de la mitad de sus hijas en las Cuevas de las Hermanas, viene a cazarte con su escolta.', en: 'The leader of the Nightsisters. Kill more than half of her daughters in the Nightsister Caves and she comes hunting you with her escort.' } },
+  { id: 'STA_CloneObiWan', g: 'char', where: 'Coruscant · Kamino · Tatooine', d: { es: 'El Maestro Jedi de las Guerras Clon. Puede soltar su sable y su armadura.', en: 'The Clone Wars Jedi Master. He can drop his saber and his armor.' } },
+  { id: 'STA_CloneBenKenobi', g: 'char', where: 'Tatooine · Ahch-To', d: { es: 'Obi-Wan ya anciano, en el exilio. Puede soltar el sable de Obi-Wan.', en: 'Obi-Wan as an old man, in exile. He can drop Obi-Wan\'s saber.' } },
+  { id: 'STA_CloneAnakin', g: 'char', where: 'Coruscant', d: { es: 'El Elegido, Caballero Jedi de las Guerras Clon. Puede soltar su armadura.', en: 'The Chosen One, Clone Wars Jedi Knight. He can drop his armor.' } },
+  { id: 'STA_CloneLuke', g: 'char', where: 'Yavin 4 · Hoth · Dagobah · Ahch-To · Tatooine', d: { es: 'El Jedi de la Rebelión, con su sable verde.', en: 'The Rebellion\'s Jedi, with his green saber.' } },
+  { id: 'STA_CloneRey', g: 'char', where: 'Jakku · Ahch-To · Crait', d: { es: 'La chatarrera de Jakku convertida en Jedi.', en: 'The Jakku scavenger turned Jedi.' } },
+  { id: 'STA_CloneAhsoka', g: 'char', where: 'Coruscant · Mandalore · Tython', d: { es: 'La aprendiz de Anakin. Puede soltar su armadura.', en: 'Anakin\'s apprentice. She can drop her armor.' } },
+  { id: 'STA_YODAJEDI', g: 'char', where: 'Dagobah', d: { es: 'El Gran Maestro Jedi, en su choza de Dagobah.', en: 'The Jedi Grand Master, in his hut on Dagobah.' } },
+  { id: 'STA_MACEWINDU', g: 'char', where: 'Coruscant', d: { es: 'El Maestro Jedi del sable morado, en el Templo Jedi.', en: 'The Jedi Master with the purple saber, in the Jedi Temple.' } },
+  { id: 'STA_MASTERKIADIMUNDI', g: 'char', where: 'Dantooine', d: { es: 'Maestro Jedi del Consejo, en el Enclave Jedi.', en: 'Jedi Council Master, in the Jedi Enclave.' } },
+  { id: 'STA_MASTERKITFISTO', g: 'char', where: 'Coruscant', d: { es: 'El Maestro Jedi nautolano, en el Templo Jedi.', en: 'The Nautolan Jedi Master, in the Jedi Temple.' } },
+  { id: 'STA_MASTERPLOKON', g: 'char', where: '—', d: { es: 'Maestro Jedi kel dor. Por ahora no aparece en ningún planeta: solo con spawn y su ID.', en: 'Kel Dor Jedi Master. For now he does not appear on any planet: only with spawn and his ID.' } },
+  { id: 'STA_MASTERQUIGONJINN', g: 'char', where: '—', d: { es: 'El maestro de Obi-Wan. Por ahora no aparece en ningún planeta: solo con spawn y su ID.', en: 'Obi-Wan\'s master. For now he does not appear on any planet: only with spawn and his ID.' } }
 ],
+
+// "17 - Canon bosses" del mod de criaturas: vida x, daño x (barra de jefe; cuesta ~3 veces más aturdirlos)
+canonBoss: {
+  STA_CloneVader: [3, 1.8], STA_CloneObiWan: [2.5, 1.6], STA_CloneAnakin: [2.5, 1.7], STA_CloneMaul: [2.2, 1.6], STA_CloneRevan: [3, 1.8], STA_CloneKylo: [2, 1.5],
+  STA_CloneRey: [2, 1.5], STA_CloneAhsoka: [1.8, 1.4], STA_YODAJEDI: [3, 1.8], STA_MACEWINDU: [2.5, 1.7], STA_DARTHTYRANUS: [2.5, 1.7], STA_DARTHSION: [3, 1.6],
+  STA_AsajjVentress: [1.8, 1.4], STA_MASTERKITFISTO: [1.8, 1.4], STA_MASTERKIADIMUNDI: [1.8, 1.4], STA_CloneLuke: [2.5, 1.6], STA_ClonePalpatine: [3, 1.8],
+  STA_CloneBenKenobi: [2.2, 1.5], STA_CloneSavage: [2, 1.5], STA_CloneNightsisterMother: [2.2, 1.5], STA_MASTERPLOKON: [1.8, 1.4], STA_MASTERQUIGONJINN: [1.8, 1.4]
+},
 
 itemClips: {
   STA_Z6ROTARYBLASTER: ['z6-elder']
@@ -448,7 +481,7 @@ shipClips: {
   STA_HalconMilenario: ['ship-falcon', 'ship-falcon-turret'],
   STA_Naveraider1_fly: ['ship-raider'],
   STA_YV666: ['ship-yv666'],
-  STA_CazaTIE: ['ship-tie', 'space-battle']
+  STA_CazaTIE: ['ship-tie-flight', 'ship-tie', 'space-battle']
 },
 
 planetClips: {

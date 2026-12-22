@@ -45,7 +45,7 @@ const S = {
   bombs: ['bombas', 'bombs'], ram: ['embestida', 'ramming'], quad: ['torretas cuádruples', 'quad turrets'],
   bosses: ['Jefes', 'Bosses'], creatures: ['Criaturas', 'Creatures'], chars: ['Personajes', 'Characters'], people: ['Especies', 'Species'], beast: ['Bestias', 'Beasts'], droids: ['Droides', 'Droids'],
   mobsLead: ['Del mod de criaturas. Los mobs que matan otros mobs no sueltan botín. Los personajes son "clones" del jugador con su armadura y su arma.', 'From the creatures mod. Mobs killed by other mobs drop no loot. Characters are player "clones" with their own armor and weapon.'],
-  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], hasVideo: ['Video', 'Video'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
+  where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], bossBeasts: ['Bestias, monstruos y droides', 'Beasts, monsters and droids'], bossChars: ['Personajes', 'Characters'], canonBoss: ['Jefe canon', 'Canon boss'], hpW: ['vida', 'health'], dmgW: ['daño', 'damage'], bossBar: ['barra de jefe', 'boss bar'], canonLead: ['Los jefes canon tienen barra de jefe, más vida y más daño (la vida que se muestra ya trae el aumento) y cuesta unas 3 veces más aturdirlos. Los personajes famosos van rotando: cada tantos días del juego están en otro de sus lugares.', 'Canon bosses have a boss bar, more health and more damage (the health shown already includes the boost) and take about 3 times more to stagger. Famous characters rotate: every few in-game days they are at another of their places.'], hasVideo: ['Video', 'Video'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
   planetsLead: ['Del mod de planetas. Cada uno con su bioma, clima, minerales, fauna y lugares con guarnición.', 'From the planets mod. Each one with its biome, weather, ores, wildlife and garrisoned places.'],
   biome: ['Bioma', 'Biome'], weather: ['Clima', 'Weather'], ores: ['Minerales', 'Ores'], wild: ['Fauna', 'Wildlife'], places: ['Lugares', 'Places'],
   dungeon: ['mazmorra', 'dungeon'], garrison: ['Guarnición', 'Garrison'], senate: ['En venta para el Senado', 'For sale to the Senate'], price: ['precio', 'price'], income: ['ingreso diario', 'daily income'], upkeep: ['mantención semanal', 'weekly upkeep'],
@@ -238,13 +238,17 @@ function pShips() {
     <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${[...new Set(Object.values(V.shipClips || {}).flat())].map(k => clip(k)).join('')}</div>
   </div></section>`;
 }
+const canonOf = id => (V.canonBoss || {})[id];
+const hpOf = m => { const c = canonOf(m.id); return c ? Math.round(m.hp * c[0]) : m.hp; };
+const canonTag = c => `×${fmt(c[0])} ${t('hpW')} · ×${fmt(c[1])} ${t('dmgW')} · ${t('bossBar')}`;
 function mobCard(m, sub) {
   const ini = L(m.n).replace(/^(The|El|La|Los|Las)\s+/, '')[0];
-  return `<button type="button" class="card mob" data-mob="${esc(m.id)}"><span class="av"${m.boss ? ' style="background:#3a1611;color:#ffb3a6"' : ''}>${esc(ini)}</span><div class="tx"><h3>${esc(L(m.n))}</h3><p>${sub}</p>${pfId(m.id)}</div><span class="hp">${fmt(m.hp)}</span></button>`;
+  return `<button type="button" class="card mob" data-mob="${esc(m.id)}"><span class="av"${m.boss ? ' style="background:#3a1611;color:#ffb3a6"' : ''}>${esc(ini)}</span><div class="tx"><h3>${esc(L(m.n))}</h3><p>${sub}</p>${pfId(m.id)}</div><span class="hp">${fmt(hpOf(m))}</span></button>`;
 }
 function openMob(id) {
   const m = D.mobs.find(x => x.id === id) || D.chars.find(x => x.id === id); if (!m) return;
-  const kv = [[t('hp'), fmt(m.hp)]];
+  const kv = [[t('hp'), fmt(hpOf(m))]];
+  if (canonOf(m.id)) kv.push([t('canonBoss'), canonTag(canonOf(m.id))]);
   if (m.lv) kv.push([t('level'), m.lv]);
   if (m.spd) kv.push([t('runspd'), fmt(m.spd) + ' m/s']);
   if (m.f) kv.push([t('mod') === 'Mod' ? (lang === 'es' ? 'Facción' : 'Faction') : '', L(D.fac[m.f])]);
@@ -283,10 +287,12 @@ function pMobs() {
   const tabs = [['bosses', t('bosses')], ['creatures', t('creatures')], ['chars', t('chars')]];
   let body = '';
   if (state.mtab === 'bosses') {
-    body = `<div class="grid lg">${V.bosses.map(b => {
-      const m = D.mobs.find(x => x.id === b.id) || D.chars.find(x => x.id === b.id);
-      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(m.hp)} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p>${pfId(b.id)}<p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}${m ? `<button type="button" class="chip" data-mob="${esc(b.id)}" style="align-self:flex-start">${esc(lang === 'es' ? 'Ver ficha y botín' : 'Stats and loot')}</button>` : ''}</div>`;
-    }).join('')}</div>`;
+    const bossCard = b => {
+      const m = D.mobs.find(x => x.id === b.id) || D.chars.find(x => x.id === b.id), cb = canonOf(b.id);
+      return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(nm(b.id))}</h3>${m && m.hp ? `<span class="hp">${fmt(hpOf(m))} ${esc(t('hp').toLowerCase())}</span>` : ''}</div><p class="small" style="color:var(--gold)">${esc(b.where)}</p>${pfId(b.id)}${cb ? `<p class="small canon">${esc(canonTag(cb))}</p>` : ''}<p>${esc(L(b.d))}</p>${b.clip ? clip(b.clip) : ''}${m ? `<button type="button" class="chip" data-mob="${esc(b.id)}" style="align-self:flex-start">${esc(lang === 'es' ? 'Ver ficha y botín' : 'Stats and loot')}</button>` : ''}</div>`;
+    };
+    body = `<h2 style="margin-top:18px">${esc(t('bossBeasts'))}</h2><div class="grid lg">${V.bosses.filter(b => b.g !== 'char').map(bossCard).join('')}</div>
+      <h2 style="margin-top:28px">${esc(t('bossChars'))}</h2><p class="note" style="margin:8px 0 14px">${esc(t('canonLead'))}</p><div class="grid lg">${V.bosses.filter(b => b.g === 'char').map(bossCard).join('')}</div>`;
   } else if (state.mtab === 'creatures') {
     const g = [['people', t('people')], ['beast', t('beast')], ['droid', t('droids')]];
     body = g.map(([k, l]) => {
