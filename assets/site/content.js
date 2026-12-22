@@ -126,9 +126,9 @@ paths: [
     skills: 'Crossbows, Bows, Run, Unarmed, Sneak', custom: ['piloting'],
     abil: [
       ['V (toque)', { es: 'Ráfaga rápida', en: 'Rapid volley' }, { es: '3 disparos al 75 % del daño. 15 de aguante, cada 3 s.', en: '3 shots at 75% damage. 15 stamina, every 3 s.' }],
-      ['V (mantener)', { es: 'Disparo cargado', en: 'Charged shot' }, { es: 'Hasta el triple de daño cargando 1,5 s. 25 de aguante, cada 5 s.', en: 'Up to triple damage after a 1.5 s charge. 25 stamina, every 5 s.' }],
-      ['B', { es: 'Granada de humo', en: 'Smoke grenade' }, { es: 'Nube de 7 m por 10 s: los mobs te pierden de vista y corres un 50 % más rápido 4 s. Cada 30 s.', en: 'A 7 m cloud for 10 s: mobs lose sight of you and you run 50% faster for 4 s. Every 30 s.' }],
-      ['Shift+V (pilotando)', { es: 'La carrera de Kessel', en: 'The Kessel Run' }, { es: 'Turbo de la nave x1,8 durante 4 s. Cada 45 s.', en: 'Ship boost x1.8 for 4 s. Every 45 s.' }]
+      ['V (mantener)', { es: 'Disparo cargado', en: 'Charged shot' }, { es: 'Hasta el triple de daño cargando 1,5 s. 25 de aguante, cada 5 s.', en: 'Up to triple damage after a 1.5 s charge. 25 stamina, every 5 s.' }, 'smug-charged'],
+      ['B', { es: 'Granada de humo', en: 'Smoke grenade' }, { es: 'Nube de 7 m por 10 s: los mobs te pierden de vista y corres un 50 % más rápido 4 s. Cada 30 s.', en: 'A 7 m cloud for 10 s: mobs lose sight of you and you run 50% faster for 4 s. Every 30 s.' }, 'smug-smoke'],
+      ['Shift+V (pilotando)', { es: 'La carrera de Kessel', en: 'The Kessel Run' }, { es: 'Turbo de la nave x1,8 durante 4 s. Cada 45 s.', en: 'Ship boost x1.8 for 4 s. Every 45 s.' }, 'smug-kessel']
     ],
     pass: [
       { es: '¡Yo disparé primero!: tu primer disparo contra quien no te está atacando hace el doble.', en: 'I shot first!: your first shot against someone not attacking you deals double.' },
@@ -137,7 +137,7 @@ paths: [
       { es: 'Suerte: 15 % de esquivar disparos y 35 % de botín extra la primera vez que abres un cofre.', en: 'Luck: 15% chance to dodge shots and 35% extra loot the first time you open a chest.' },
       { es: 'Mercado negro con Jabba y la mesa del mercado negro en Coruscant.', en: 'Black market with Jabba and the black market workbench on Coruscant.' }
     ],
-    clips: ['blaster'] },
+    clips: ['blaster', 'smug-shotfirst', 'smug-combat'] },
   { id: 'republic', emblem: 'assets/paths/republic.png', color: '#f2f2f2', icon: 'CloneBasichelmet', mods: ['core'],
     n: { es: 'Gran Ejército de la República', en: 'Grand Army of the Republic' },
     tag: { es: 'Soldados clon al servicio de la República.', en: 'Clone soldiers serving the Republic.' },
@@ -162,8 +162,8 @@ paths: [
     skills: 'Crossbows, Bows, Blocking, Dodge, Clubs', custom: ['probe'],
     gift: { es: 'La armadura de cadete imperial (casco, peto y piernas).', en: 'The Imperial cadet armor (helmet, chest and legs).' },
     abil: [
-      ['V', { es: 'Ráfaga', en: 'Burst' }, { es: 'Con bláster o rifle: 6 disparos al 60 % del daño. 30 de aguante, cada 8 s.', en: 'With a blaster or rifle: 6 shots at 60% damage. 30 stamina, every 8 s.' }],
-      ['B', { es: 'Droide sonda', en: 'Probe droid' }, { es: 'Un droide negro te sigue y marca enemigos y jugadores en el minimapa.', en: 'A black droid follows you and marks enemies and players on the minimap.' }],
+      ['V', { es: 'Ráfaga', en: 'Burst' }, { es: 'Con bláster o rifle: 6 disparos al 60 % del daño. 30 de aguante, cada 8 s.', en: 'With a blaster or rifle: 6 shots at 60% damage. 30 stamina, every 8 s.' }, 'imp-burst'],
+      ['B', { es: 'Droide sonda', en: 'Probe droid' }, { es: 'Un droide negro te sigue y marca enemigos y jugadores en el minimapa.', en: 'A black droid follows you and marks enemies and players on the minimap.' }, 'imp-probe'],
       ['Z', { es: 'Granada aturdidora', en: 'Stun grenade' }, { es: 'Aturde 2,5 s a todos los enemigos en 6 m. Cada 25 s.', en: 'Stuns every enemy within 6 m for 2.5 s. Every 25 s.' }]
     ],
     pass: [
@@ -396,6 +396,13 @@ clips: {
   'mando-arsenal': { es: 'Lanzallamas y pájaros silbadores', en: 'Flamethrower and whistling birds' },
   'mando-flame': { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' },
   'mando-birds': { es: 'Pájaros silbadores', en: 'Whistling birds' },
+  'imp-burst': { es: 'Ráfaga con dos pistolas', en: 'Volley with two pistols' },
+  'imp-probe': { es: 'Droide sonda: escanea y marca enemigos en el minimapa', en: 'Probe droid: scans and marks enemies on the minimap' },
+  'smug-charged': { es: 'Disparo cargado contra un greydwarf', en: 'Charged shot against a greydwarf' },
+  'smug-smoke': { es: 'Granada de humo y huida a toda velocidad', en: 'Smoke grenade and a full-speed escape' },
+  'smug-kessel': { es: 'La carrera de Kessel: turbo pilotando un TIE', en: 'The Kessel Run: boost while flying a TIE' },
+  'smug-shotfirst': { es: 'Pasivas: ¡Yo disparé primero! y la suerte de contrabandista (esquivar un disparo)', en: 'Passives: I shot first! and smuggler\'s luck (dodging a shot)' },
+  'smug-combat': { es: 'Contrabandista en combate con sus pistolas', en: 'Smuggler fighting with his pistols' },
   'z6-elder': { es: 'Cañón bláster rotatorio Z-6 contra The Elder', en: 'Z-6 rotary blaster cannon vs The Elder' },
   'geonosis-clones': { es: 'Clones y cañoneras en Geonosis', en: 'Clones and gunships on Geonosis' },
   'lightning-vs-saber': { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
