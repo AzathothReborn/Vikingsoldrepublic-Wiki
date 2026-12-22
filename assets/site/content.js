@@ -246,7 +246,7 @@ mech: [
          en: ['They need energy batteries. Shift + Space to turn on, Ctrl + Space to turn off and Ctrl to descend.',
               'The Jetpack proficiency skill rises while flying: up to 20% more speed and 25% fewer batteries.',
               'Mandalorians with a jetpack fire homing missiles (V).'] } },
-  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' }, clip: 'ship-eta2',
+  { id: 'naves', mod: 'ships', n: { es: 'Pilotar naves y combate espacial', en: 'Flying ships and space combat' }, clip: 'space-battle',
     b: { es: ['F cambia entre tierra y vuelo, R sube, Ctrl baja y Shift + W da turbo. La cámara apunta la nave.',
               'Clic izquierdo dispara los cañones láser y clic derecho lanza misiles rastreadores (las naves que los tienen). H enciende el escudo: absorbe 10 000 de daño y se recarga en 3 minutos.',
               'Bengalas contra misiles, bombas (LAAT/i y Slave I), embestidas con la moto, armas de iones y subsistemas que se dañan por separado. Los choques hacen daño según la velocidad.',
@@ -411,6 +411,8 @@ clips: {
   'ship-falcon-turret': { es: 'Halcón Milenario: disparando desde la torreta superior', en: 'Millennium Falcon: firing from the top turret' },
   'ship-raider': { es: 'Moto Raider Voladora: vuelo, disparos y sobrecalentamiento', en: 'Flying Raider bike: flight, shots and overheating' },
   'ship-yv666': { es: 'YV-666: vuelo, escudo y vista desde la cabina', en: 'YV-666: flight, shield and cockpit view' },
+  'space-battle': { es: 'Combate espacial: caza TIE contra un Ala-X, con misiles y bengalas', en: 'Space combat: TIE fighter vs an X-wing, with missiles and flares' },
+  'ship-tie': { es: 'Caza TIE en el espacio: escudo, misil entrante y bengalas', en: 'TIE fighter in space: shield, incoming missile and flares' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
   'tyranus': { es: 'Contra Darth Tyranus', en: 'Fighting Darth Tyranus' },
   'geonosis-hive': { es: 'La Gran Colmena de Geonosis', en: 'The Great Hive of Geonosis' },
@@ -445,7 +447,8 @@ shipClips: {
   STA_LAATi: ['ship-laat-combat', 'laat'],
   STA_HalconMilenario: ['ship-falcon', 'ship-falcon-turret'],
   STA_Naveraider1_fly: ['ship-raider'],
-  STA_YV666: ['ship-yv666']
+  STA_YV666: ['ship-yv666'],
+  STA_CazaTIE: ['ship-tie', 'space-battle']
 },
 
 planetClips: {
