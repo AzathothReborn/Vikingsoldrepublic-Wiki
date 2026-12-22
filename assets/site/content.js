@@ -102,7 +102,7 @@ paths: [
       { es: 'El Sable Oscuro: quien lo tiene es el Mand\'alor. Los mandalorianos a 15 m pegan un 12 % más.', en: "The Darksaber: whoever holds it is the Mand'alor. Mandalorians within 15 m hit 12% harder." },
       { es: 'Puede construir las piezas de la Forja mandaloriana (mod de construcción).', en: 'Can build the Mandalorian Forge pieces (building mod).' }
     ],
-    clips: ['mando-arsenal', 'mando-elder'] },
+    clips: ['mando-arsenal'] },
   { id: 'hunter', emblem: 'assets/paths/bountyhunter.png', color: '#e0973c', icon: 'Bobafetcasco', mods: ['core'],
     n: { es: 'Cazarrecompensas', en: 'Bounty Hunter' },
     tag: { es: 'Rastreadores a sueldo. Ningún objetivo escapa.', en: 'Trackers for hire. No target escapes.' },
@@ -396,7 +396,7 @@ clips: {
   'mando-arsenal': { es: 'Lanzallamas y pájaros silbadores', en: 'Flamethrower and whistling birds' },
   'mando-flame': { es: 'Lanzallamas de muñeca', en: 'Wrist flamethrower' },
   'mando-birds': { es: 'Pájaros silbadores', en: 'Whistling birds' },
-  'mando-elder': { es: 'Lanzallamas y misiles contra The Elder', en: 'Flamethrower and missiles vs The Elder' },
+  'z6-elder': { es: 'Cañón bláster rotatorio Z-6 contra The Elder', en: 'Z-6 rotary blaster cannon vs The Elder' },
   'geonosis-clones': { es: 'Clones y cañoneras en Geonosis', en: 'Clones and gunships on Geonosis' },
   'lightning-vs-saber': { es: 'Relámpago contra sable', en: 'Lightning vs saber' },
   'neural-tank': { es: 'Tanque neuronal', en: 'Neural tank' },
@@ -427,6 +427,10 @@ bosses: [
   { id: 'STA_Rancor', where: 'Dathomir', d: { es: 'Bestia cazadora de 5500 de vida.', en: 'A hunting beast with 5500 health.' } },
   { id: 'STA_AsajjVentress', where: 'Dathomir', clip: 'ventress', d: { es: 'La asesina de Dathomir entrenada por Dooku, con sus dos sables curvos, en los bosques de las Hermanas de la Noche.', en: 'The Dathomirian assassin trained by Dooku, with her two curved sabers, in the Nightsisters\' forests.' } }
 ],
+
+itemClips: {
+  STA_Z6ROTARYBLASTER: ['z6-elder']
+},
 
 shipClips: {
   STA_Eta2_ActisInterceptor: ['ship-eta2'],

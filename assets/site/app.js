@@ -180,6 +180,7 @@ function dmgTags(it) {
 }
 const pfId = id => `<code class="pfid">${esc(id)}</code>`;
 const pfLine = id => `<p class="pf"><span class="pfl">Prefab</span><code class="pfc" title="${esc(t('spawnHint'))}">${esc(id)}</code><button type="button" class="pfcopy" data-copy="${esc(id)}">${esc(t('copy'))}</button></p>`;
+const itemClipList = id => [...((V.shipClips || {})[id] || []), ...((V.itemClips || {})[id] || [])];
 function itemCard(it) {
   const tg = (it.tags || []).map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : x === 'gift' ? 'green' : ''}">${esc(t(x))}</span>`).join('');
   let info = '';
@@ -187,7 +188,7 @@ function itemCard(it) {
   else if (it.s && it.s.armor) info = `<div class="row" style="gap:8px;align-items:baseline"><span class="big">${fmt(it.s.armor)}</span><span class="mute small">${esc(t('armorV'))}${it.s.armorLvl ? ` (+${fmt(it.s.armorLvl)} ${esc(t('perLvl'))})` : ''}</span></div>`;
   if (!info && it.from && it.from.length) info = `<p class="small" style="margin:0">${esc(t('dropFrom'))}: ${esc(it.from.slice(0, 3).map(([m]) => nm(m)).join(', '))}${it.from.length > 3 ? '…' : ''}</p>`;
   if (it.s && it.s.food) info = `<div class="dmg"><span>${esc(t('hp'))} ${fmt(it.s.food[0])}</span><span>${esc(t('st'))} ${fmt(it.s.food[1])}</span>${it.s.food[2] ? `<span>${esc(t('eitr'))} ${fmt(it.s.food[2])}</span>` : ''}</div>`;
-  return `<button type="button" class="card" data-item="${esc(it.id)}"><div class="row">${ico(it.icon, L(it.n))}<div><h3>${esc(L(it.n))}</h3>${badge(it.mod)}${pfId(it.id)}</div></div>${info}${tg ? `<div class="tags">${tg}</div>` : ''}</button>`;
+  return `<button type="button" class="card" data-item="${esc(it.id)}"><div class="row">${ico(it.icon, L(it.n))}<div><h3>${esc(L(it.n))}</h3>${badge(it.mod)}${pfId(it.id)}</div></div>${info}${itemClipList(it.id).length ? `<span class="tag vid">▶ ${esc(t('hasVideo'))}</span>` : ''}${tg ? `<div class="tags">${tg}</div>` : ''}</button>`;
 }
 function pWeapons() {
   const subs = [['all', t('all')], ['saber', t('saber')], ['rifle', t('rifle')], ['pistol', t('pistol')], ['dual', t('dual')], ['heavy', t('heavy')], ['melee', t('melee')], ['explosive', t('explosive')], ['shield', t('shield')]];
@@ -417,7 +418,7 @@ function openItem(id) {
     ${it.r && it.r.length ? `<h3 style="margin-top:14px">${esc(t('recipe'))}</h3>${costRow(it.r)}` : ''}
     ${it.parts ? `<h3 style="margin-top:14px">${esc(t('parts'))}</h3>${costRow(it.parts)}` : ''}
     ${it.u && it.u.length ? `<h3 style="margin-top:14px">${esc(t('upgrade'))}</h3>${costRow(it.u)}` : ''}
-    ${(V.shipClips || {})[it.id] ? `<h3 style="margin-top:14px">${esc(t('clips'))}</h3><div class="gal mgal">${V.shipClips[it.id].map(k => clip(k)).join('')}</div>` : ''}`;
+    ${itemClipList(it.id).length ? `<h3 style="margin-top:14px">${esc(t('clips'))}</h3><div class="gal mgal">${itemClipList(it.id).map(k => clip(k)).join('')}</div>` : ''}`;
   const m = document.getElementById('modal'); m.hidden = false; document.getElementById('mClose').focus();
   wireVideos();
 }
