@@ -80,6 +80,7 @@ const nm = id => (D && D.names[id] ? L(D.names[id]) : id);
 const iconOf = id => (D && D.icons[id]) || null;
 const ico = (src, alt, cls = '') => `<div class="ico ${cls}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="gl">${esc((alt || '?').trim()[0] || '?')}</span>`}</div>`;
 const fmt = n => (n == null ? '—' : Number(n).toLocaleString(lang === 'es' ? 'es-CL' : 'en-US'));
+const shots = list => `<div class="gal shots">${list.map(([k, cap]) => `<figure class="clip shot"><a href="assets/media/${k}.webp" target="_blank" rel="noopener"><img src="assets/media/${k}.webp" alt="${esc(L(cap))}" loading="lazy"></a><figcaption>${esc(L(cap))}</figcaption></figure>`).join('')}</div>`;
 const clip = (k, cap) => `<figure class="clip"><video muted loop playsinline preload="none" poster="assets/media/${k}.jpg"><source src="assets/media/${k}.mp4" type="video/mp4"></video><figcaption>${esc(cap || L(V.clips[k]))}</figcaption></figure>`;
 
 const pathIco = (p, cls = '') => `<div class="ico ring ${cls}" style="--c:${p.color}">${p.emblem ? `<img src="${p.emblem}" alt="">` : ''}</div>`;
@@ -337,7 +338,7 @@ function pProfs() {
 function pMech() {
   return `<section class="band"><div class="wrap">${head(t('mech'), t('mechLead'))}
     <div class="scroll" style="display:flex;gap:8px;margin-bottom:20px">${V.mech.map(m => `<a class="chip" style="display:inline-flex;align-items:center;flex:none" href="#m-${m.id}">${esc(L(m.n))}</a>`).join('')}</div>
-    <div class="grid lg">${V.mech.map(m => `<article class="card" id="m-${m.id}"><div class="row" style="justify-content:space-between"><h3>${esc(L(m.n))}</h3>${badge(m.mod)}</div>${L(m.b).map(x => `<p>${esc(x)}</p>`).join('')}${mechExtra(m.id)}${m.clip ? clip(m.clip) : ''}</article>`).join('')}</div></div></section>`;
+    <div class="grid lg">${V.mech.map(m => `<article class="card" id="m-${m.id}"><div class="row" style="justify-content:space-between"><h3>${esc(L(m.n))}</h3>${badge(m.mod)}</div>${L(m.b).map(x => `<p>${esc(x)}</p>`).join('')}${mechExtra(m.id)}${m.clip ? clip(m.clip) : ''}${m.shots ? shots(m.shots) : ''}</article>`).join('')}</div></div></section>`;
 }
 function pGames() {
   return `<section class="band"><div class="wrap">${head(t('games'), t('gamesLead'))}
