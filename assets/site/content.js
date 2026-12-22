@@ -407,6 +407,10 @@ clips: {
   'ship-razor': { es: 'Razor Crest: por dentro y despegue', en: 'Razor Crest: inside and take-off' },
   'ship-delta7': { es: 'Delta-7B Aethersprite: despegue y vuelo', en: 'Delta-7B Aethersprite: take-off and flight' },
   'ship-laat-combat': { es: 'Cañonera LAAT/i en vuelo, disparando', en: 'LAAT/i gunship in flight, firing' },
+  'ship-falcon': { es: 'Halcón Milenario: vuelo y escudo', en: 'Millennium Falcon: flight and shield' },
+  'ship-falcon-turret': { es: 'Halcón Milenario: disparando desde la torreta superior', en: 'Millennium Falcon: firing from the top turret' },
+  'ship-raider': { es: 'Moto Raider Voladora: vuelo, disparos y sobrecalentamiento', en: 'Flying Raider bike: flight, shots and overheating' },
+  'ship-yv666': { es: 'YV-666: vuelo, escudo y vista desde la cabina', en: 'YV-666: flight, shield and cockpit view' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
   'tyranus': { es: 'Contra Darth Tyranus', en: 'Fighting Darth Tyranus' },
   'geonosis-hive': { es: 'La Gran Colmena de Geonosis', en: 'The Great Hive of Geonosis' },
@@ -438,7 +442,10 @@ shipClips: {
   STA_SLAVE: ['ship-slave'],
   STA_Razor: ['ship-razor'],
   STA_Delta7B_Aethersprite: ['ship-delta7'],
-  STA_LAATi: ['ship-laat-combat', 'laat']
+  STA_LAATi: ['ship-laat-combat', 'laat'],
+  STA_HalconMilenario: ['ship-falcon', 'ship-falcon-turret'],
+  STA_Naveraider1_fly: ['ship-raider'],
+  STA_YV666: ['ship-yv666']
 },
 
 planetClips: {
