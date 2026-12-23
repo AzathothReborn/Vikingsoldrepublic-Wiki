@@ -333,7 +333,7 @@ function pPlanet(id) {
 }
 function pProfs() {
   return `<section class="band"><div class="wrap">${head(t('profs'), t('profsLead'))}
-    <div class="grid lg">${V.professions.map(p => `<div class="card"><div class="row">${ico(iconOf(p.icon), L(p.n))}<h3>${esc(L(p.n))}</h3></div><p>${esc(L(p.d))}</p>${badge('core')}</div>`).join('')}</div></div></section>`;
+    <div class="grid lg">${V.professions.map(p => `<div class="card"><div class="row">${ico(iconOf(p.icon), L(p.n))}<h3>${esc(L(p.n))}</h3></div><p>${esc(L(p.d))}</p>${badge('core')}${p.clip ? clip(p.clip) : ''}</div>`).join('')}</div></div></section>`;
 }
 function pMech() {
   return `<section class="band"><div class="wrap">${head(t('mech'), t('mechLead'))}

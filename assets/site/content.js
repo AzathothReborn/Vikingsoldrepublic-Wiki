@@ -196,7 +196,7 @@ forms: [
 ],
 
 professions: [
-  { id: 'artillery', icon: 'STA_RepublicTurret', n: { es: 'Ingeniero de artillería pesada', en: 'Heavy artillery engineer' }, d: { es: 'Construye el combate terrestre: torretas (también la turboláser de la República), escudos, trampas y caminantes (AT-ST, AAT, AT-AT). Solo él tiene esas recetas.', en: 'Builds ground combat: turrets, shields, traps and walkers (AT-ST, AAT, AT-AT). Only they have those recipes.' } },
+  { id: 'artillery', icon: 'STA_RepublicTurret', clip: 'ship-turret', n: { es: 'Ingeniero de artillería pesada', en: 'Heavy artillery engineer' }, d: { es: 'Construye el combate terrestre: torretas (también la turboláser de la República), escudos, trampas y caminantes (AT-ST, AAT, AT-AT). Solo él tiene esas recetas.', en: 'Builds ground combat: turrets, shields, traps and walkers (AT-ST, AAT, AT-AT). Only they have those recipes.' } },
   { id: 'shipwright', icon: 'STA_xwing', n: { es: 'Mecánico astillero', en: 'Shipwright mechanic' }, d: { es: 'El único que construye y repara naves (Ala-X, TIE, Slave I, LAAT, YV-666, speeders…) y las estaciones de droides reparadores. También fabrica minas de iones.', en: 'The only one who builds and repairs ships (X-wing, TIE, Slave I, LAAT, YV-666, speeders…) and the repair droid stations. Also makes ion mines.' } },
   { id: 'scavenger', icon: 'Nave4motor', n: { es: 'Chatarrero', en: 'Scavenger' }, d: { es: 'Convierte la materia prima en piezas: cascos y motores de naves, cables, baterías, circuitos y celdas de energía.', en: 'Turns raw materials into parts: ship hulls and engines, cables, batteries, circuits and energy cells.' } },
   { id: 'miner', icon: 'Ore_beskar', n: { es: 'Extractor minero', en: 'Deep-core miner' }, d: { es: 'El único que pica yacimientos de mineral (cobre, estaño, hierro, plata, obsidiana, kyber, beskar…) y pica un 40 % más rápido. La piedra común la pica cualquiera.', en: 'The only one who mines ore deposits (copper, tin, iron, silver, obsidian, kyber, beskar…) and mines 40% faster. Plain stone anyone can mine.' } },
@@ -425,6 +425,11 @@ clips: {
   'ship-yv666': { es: 'YV-666: vuelo, escudo y vista desde la cabina', en: 'YV-666: flight, shield and cockpit view' },
   'space-battle': { es: 'Combate espacial: caza TIE contra un Ala-X, con misiles y bengalas', en: 'Space combat: TIE fighter vs an X-wing, with missiles and flares' },
   'ship-tie': { es: 'Caza TIE en el espacio: escudo, misil entrante y bengalas', en: 'TIE fighter in space: shield, incoming missile and flares' },
+  'ship-atst': { es: 'AT-ST: subirse, disparar y lanzar misiles contra las criaturas', en: 'AT-ST: climbing in, firing and launching missiles at the creatures' },
+  'ship-atap': { es: 'AT-AP: cañón principal hasta sobrecalentarse y misil', en: 'AT-AP: main cannon until it overheats, and a missile' },
+  'ship-atat-walk': { es: 'Bajo las patas de un AT-AT, junto a los demás vehículos terrestres', en: 'Under the legs of an AT-AT, next to the other ground vehicles' },
+  'ship-aat': { es: 'Tanque AAT: subirse, misiles y vista del piloto', en: 'AAT tank: climbing in, missiles and pilot view' },
+  'ship-turret': { es: 'Torreta turboláser de la República: subirse, apuntar y lanzar el misil', en: 'Republic turbolaser turret: manning it, aiming and launching the missile' },
   'ship-tie-flight': { es: 'Caza TIE: del suelo al aire, cabina y disparos', en: 'TIE fighter: from the ground to the air, cockpit and shots' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
   'deflect-sith': { es: 'Un Lord Sith devuelve los disparos con su sable y el tirador cae con sus propios tiros', en: 'A Sith Lord sends the bolts back with his saber and the shooter falls to his own shots' },
@@ -500,7 +505,12 @@ shipClips: {
   STA_HalconMilenario: ['ship-falcon', 'ship-falcon-turret'],
   STA_Naveraider1_fly: ['ship-raider'],
   STA_YV666: ['ship-yv666'],
-  STA_CazaTIE: ['ship-tie-flight', 'ship-tie', 'space-battle']
+  STA_CazaTIE: ['ship-tie-flight', 'ship-tie', 'space-battle'],
+  'STA_AT-TS': ['ship-atst'],
+  'STA_AT-AP': ['ship-atap'],
+  'STA_AT-AT': ['ship-atat-walk'],
+  STA_AAT: ['ship-aat'],
+  STA_RepublicTurret: ['ship-turret']
 },
 
 planetClips: {
