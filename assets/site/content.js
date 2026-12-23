@@ -165,13 +165,13 @@ paths: [
     abil: [
       ['V', { es: 'Ráfaga', en: 'Burst' }, { es: 'Con bláster o rifle: 6 disparos al 60 % del daño. 30 de aguante, cada 8 s.', en: 'With a blaster or rifle: 6 shots at 60% damage. 30 stamina, every 8 s.' }, 'imp-burst'],
       ['B', { es: 'Droide sonda', en: 'Probe droid' }, { es: 'Un droide negro te sigue y marca enemigos y jugadores en el minimapa.', en: 'A black droid follows you and marks enemies and players on the minimap.' }, 'imp-probe'],
-      ['Z', { es: 'Granada aturdidora', en: 'Stun grenade' }, { es: 'Aturde 2,5 s a todos los enemigos en 6 m. Cada 25 s.', en: 'Stuns every enemy within 6 m for 2.5 s. Every 25 s.' }]
+      ['Z', { es: 'Granada aturdidora', en: 'Stun grenade' }, { es: 'Aturde 2,5 s a todos los enemigos en 6 m. Cada 25 s.', en: 'Stuns every enemy within 6 m for 2.5 s. Every 25 s.' }, 'imp-stun']
     ],
     pass: [
       { es: 'Marcha imperial: con armadura imperial completa, los enemigos cerca de ti pegan un 15 % menos.', en: 'Imperial March: in full Imperial armor, enemies near you deal 15% less damage.' },
       { es: 'Usa la línea de ensamblaje imperial (Estrella de la Muerte y bases imperiales).', en: 'Uses the Imperial assembly line (Death Star and Imperial bases).' }
     ],
-    clips: [] }
+    clips: ['imp-probe-map'] }
 ],
 
 skills: {
@@ -198,7 +198,7 @@ forms: [
 
 professions: [
   { id: 'artillery', icon: 'STA_RepublicTurret', clip: 'ship-turret', n: { es: 'Ingeniero de artillería pesada', en: 'Heavy artillery engineer' }, d: { es: 'Construye el combate terrestre: torretas (también la turboláser de la República), escudos, trampas y caminantes (AT-ST, AAT, AT-AT). Solo él tiene esas recetas.', en: 'Builds ground combat: turrets, shields, traps and walkers (AT-ST, AAT, AT-AT). Only they have those recipes.' } },
-  { id: 'shipwright', icon: 'STA_xwing', n: { es: 'Mecánico astillero', en: 'Shipwright mechanic' }, d: { es: 'El único que construye y repara naves (Ala-X, TIE, Slave I, LAAT, YV-666, speeders…) y las estaciones de droides reparadores. También fabrica minas de iones.', en: 'The only one who builds and repairs ships (X-wing, TIE, Slave I, LAAT, YV-666, speeders…) and the repair droid stations. Also makes ion mines.' } },
+  { id: 'shipwright', icon: 'STA_xwing', clip: 'repair-flyer', n: { es: 'Mecánico astillero', en: 'Shipwright mechanic' }, d: { es: 'El único que construye y repara naves (Ala-X, TIE, Slave I, LAAT, YV-666, speeders…) y las estaciones de droides reparadores. También fabrica minas de iones.', en: 'The only one who builds and repairs ships (X-wing, TIE, Slave I, LAAT, YV-666, speeders…) and the repair droid stations. Also makes ion mines.' } },
   { id: 'scavenger', icon: 'Nave4motor', n: { es: 'Chatarrero', en: 'Scavenger' }, d: { es: 'Convierte la materia prima en piezas: cascos y motores de naves, cables, baterías, circuitos y celdas de energía.', en: 'Turns raw materials into parts: ship hulls and engines, cables, batteries, circuits and energy cells.' } },
   { id: 'miner', icon: 'Ore_beskar', n: { es: 'Extractor minero', en: 'Deep-core miner' }, d: { es: 'El único que pica yacimientos de mineral (cobre, estaño, hierro, plata, obsidiana, kyber, beskar…) y pica un 40 % más rápido. La piedra común la pica cualquiera.', en: 'The only one who mines ore deposits (copper, tin, iron, silver, obsidian, kyber, beskar…) and mines 40% faster. Plain stone anyone can mine.' } },
   { id: 'cantina', icon: 'bebida', n: { es: 'Kantinero', en: 'Cantina keeper' }, d: { es: 'Su comida y sus pociones duran un 30 % más y dan más regeneración. Cerca de él, descansar rinde más (+2 de confort).', en: 'Their food and potions last 30% longer and give extra regen. Near them, resting is better (+2 comfort).' } },
@@ -404,6 +404,8 @@ clips: {
   'mando-birds': { es: 'Pájaros silbadores', en: 'Whistling birds' },
   'imp-burst': { es: 'Ráfaga con dos pistolas', en: 'Volley with two pistols' },
   'imp-probe': { es: 'Droide sonda: escanea y marca enemigos en el minimapa', en: 'Probe droid: scans and marks enemies on the minimap' },
+  'imp-stun': { es: 'Granada aturdidora: destello y el enemigo queda aturdido', en: 'Stun grenade: a flash and the enemy is stunned' },
+  'imp-probe-map': { es: 'Droide sonda en Geonosis: escanea con su láser, y el mapa del planeta', en: 'Probe droid on Geonosis: scanning with its laser, and the planet map' },
   'smug-charged': { es: 'Disparo cargado contra un greydwarf', en: 'Charged shot against a greydwarf' },
   'smug-smoke': { es: 'Granada de humo y huida a toda velocidad', en: 'Smoke grenade and a full-speed escape' },
   'smug-kessel': { es: 'La carrera de Kessel: turbo pilotando un TIE', en: 'The Kessel Run: boost while flying a TIE' },
@@ -430,6 +432,7 @@ clips: {
   'ship-atap': { es: 'AT-AP: cañón principal hasta sobrecalentarse y misil', en: 'AT-AP: main cannon until it overheats, and a missile' },
   'ship-atat-walk': { es: 'Bajo las patas de un AT-AT, junto a los demás vehículos terrestres', en: 'Under the legs of an AT-AT, next to the other ground vehicles' },
   'ship-aat': { es: 'Tanque AAT: subirse, misiles y vista del piloto', en: 'AAT tank: climbing in, missiles and pilot view' },
+  'repair-flyer': { es: 'Droides reparadores voladores arreglando un Eta-2 en el hangar. Con Shift + E un admin vuelve universal la estación', en: 'Flying repair droids fixing an Eta-2 in the hangar. With Shift + E an admin makes the station universal' },
   'ship-turret': { es: 'Torreta turboláser de la República: subirse, apuntar y lanzar el misil', en: 'Republic turbolaser turret: manning it, aiming and launching the missile' },
   'ship-tie-flight': { es: 'Caza TIE: del suelo al aire, cabina y disparos', en: 'TIE fighter: from the ground to the air, cockpit and shots' },
   'hyperspace': { es: 'Mapa galáctico y salto al hiperespacio', en: 'Galaxy map and hyperspace jump' },
@@ -511,7 +514,8 @@ shipClips: {
   'STA_AT-AP': ['ship-atap'],
   'STA_AT-AT': ['ship-atat-walk'],
   STA_AAT: ['ship-aat'],
-  STA_RepublicTurret: ['ship-turret']
+  STA_RepublicTurret: ['ship-turret'],
+  STA_RepairStation_Flyer: ['repair-flyer']
 },
 
 planetClips: {
