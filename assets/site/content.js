@@ -24,8 +24,8 @@ mods: [
     links: [['Thunderstore', 'https://thunderstore.io/c/valheim/p/AzathothR/VikingsoldrepublicMOBS/']] },
   { id: 'exp', pkg: 'Vikingsoldrepublicexp', ver: '1.0.2', color: '#9b7bff', status: 'live',
     n: { es: 'Expansión de armaduras', en: 'Armor expansion' },
-    d: { es: 'Armaduras de personajes, pilotos, guardias del Senado, droides, túnicas, el cuerpo wookiee de Chewbacca, hombreras de comandante, reliquias wookiee y el kit de expósito mandaloriano.',
-         en: "Character armor, pilots, Senate guards, droids, tunics, Chewbacca's Wookiee body, commander pauldrons, Wookiee relics and the Mandalorian foundling kit." },
+    d: { es: 'Armaduras de personajes, pilotos, guardias del Senado, droides, túnicas, el cuerpo wookiee de Chewbacca, hombreras de comandante, reliquias wookiee, el kit de expósito mandaloriano y la ropa de contrabandista.',
+         en: "Character armor, pilots, Senate guards, droids, tunics, Chewbacca's Wookiee body, commander pauldrons, Wookiee relics, the Mandalorian foundling kit and the smuggler clothes." },
     links: [['Thunderstore', 'https://thunderstore.io/c/valheim/p/AzathothR/Vikingsoldrepublicexp/']] },
   { id: 'hud', pkg: 'SunnfjordheimGalaxyHUD', ver: '1.0.0', color: '#4fc3f7', status: 'live',
     n: { es: 'Galaxy HUD', en: 'Galaxy HUD' },
@@ -124,6 +124,7 @@ paths: [
     tag: { es: 'Pilotos audaces al margen de la ley.', en: 'Daring pilots on the edge of the law.' },
     ranks: [['Contrabandista', 'Smuggler'], ['Pirata', 'Scoundrel'], ['Corredor de bloqueos', 'Blockade Runner'], ['Capitán', 'Captain'], ['Leyenda del Borde', 'Outer Rim Legend']],
     skills: 'Crossbows, Bows, Run, Unarmed, Sneak', custom: ['piloting'],
+    gift: { es: 'La camisa de contrabandista y los pantalones azules con botas café, una vez por personaje (vienen con la expansión de armaduras).', en: 'The smuggler shirt and the blue trousers with brown boots, once per character (they come with the armor expansion).' },
     abil: [
       ['V (toque)', { es: 'Ráfaga rápida', en: 'Rapid volley' }, { es: '3 disparos al 75 % del daño. 15 de aguante, cada 3 s.', en: '3 shots at 75% damage. 15 stamina, every 3 s.' }],
       ['V (mantener)', { es: 'Disparo cargado', en: 'Charged shot' }, { es: 'Hasta el triple de daño cargando 1,5 s. 25 de aguante, cada 5 s.', en: 'Up to triple damage after a 1.5 s charge. 25 stamina, every 5 s.' }, 'smug-charged'],

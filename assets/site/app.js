@@ -213,7 +213,8 @@ function pArmor() {
       (!state.f || (k + ' ' + (D.setn[k] ? D.setn[k].es + ' ' + D.setn[k].en : '') + ' ' + ps.map(p => p.n.es + ' ' + p.n.en + ' ' + (p.d ? p.d.es + ' ' + p.d.en : '')).join(' ')).toLowerCase().includes(state.f.toLowerCase())));
     body = `<div class="grid lg">${ok.map(([k, ps]) => {
       ps.sort((a, b) => (order[a.sub] ?? 9) - (order[b.sub] ?? 9));
-      const tot = ps.reduce((a, p) => a + ((p.s && p.s.armor) || 0), 0);
+      const best = {}; for (const p of ps) best[p.sub] = Math.max(best[p.sub] || 0, (p.s && p.s.armor) || 0);
+      const tot = Object.values(best).reduce((a, x) => a + x, 0);
       const tags = [...new Set(ps.flatMap(p => p.tags || []))].map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : ''}">${esc(t(x))}</span>`).join('');
       const sn = D.setn[k] ? L(D.setn[k]) : k;
       return `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(sn)}</h3>${badge(ps[0].mod)}</div>
