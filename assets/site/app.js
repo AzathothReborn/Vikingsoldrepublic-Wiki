@@ -42,7 +42,8 @@ const S = {
   shipsLead: ['Se construyen con el martillo Star Wars. Con el mod de construcción la receta usa piezas de nave (casco, motor, cables, baterías y circuitos).', 'Built with the Star Wars hammer. With the building mod the recipe uses ship parts (hull, engine, cables, batteries and circuits).'],
   ship: ['Nave', 'Ship'], walker: ['Caminante', 'Walker'], tank: ['Tanque', 'Tank'], speeder: ['Moto', 'Speeder'], defense: ['Defensa', 'Defense'], droid: ['Droides', 'Droids'],
   speed: ['Velocidad', 'Speed'], boost: ['Turbo', 'Boost'], weaponsS: ['Armas', 'Weapons'], cannons: ['cañones láser', 'laser cannons'], missiles: ['misiles', 'missiles'],
-  bombs: ['bombas', 'bombs'], ram: ['embestida', 'ramming'], quad: ['torretas cuádruples', 'quad turrets'],
+  bombs: ['bombas', 'bombs'], ram: ['embestida', 'ramming'], quad: ['torretas cuádruples', 'quad turrets'], rear: ['torreta trasera', 'rear turret'], seats: ['asientos de pasajero', 'passenger seats'],
+  newShips: ['Naves en camino', 'Ships on the way'], newShipsLead: ['Vistas de los modelos nuevos. Toca una para ver su ficha.', 'Views of the new models. Tap one to see its details.'],
   bosses: ['Jefes', 'Bosses'], creatures: ['Criaturas', 'Creatures'], chars: ['Personajes', 'Characters'], people: ['Especies', 'Species'], beast: ['Bestias', 'Beasts'], droids: ['Droides', 'Droids'],
   mobsLead: ['Del mod de criaturas. Los mobs que matan otros mobs no sueltan botín. Los personajes son "clones" del jugador con su armadura y su arma.', 'From the creatures mod. Mobs killed by other mobs drop no loot. Characters are player "clones" with their own armor and weapon.'],
   where: ['Dónde', 'Where'], weapon: ['Arma', 'Weapon'], boss: ['Jefe', 'Boss'], copy: ['Copiar', 'Copy'], bossBeasts: ['Bestias, monstruos y droides', 'Beasts, monsters and droids'], bossChars: ['Personajes', 'Characters'], canonBoss: ['Jefe canon', 'Canon boss'], hpW: ['vida', 'health'], dmgW: ['daño', 'damage'], bossBar: ['barra de jefe', 'boss bar'], canonLead: ['Los jefes canon tienen barra de jefe, más vida y más daño (la vida que se muestra ya trae el aumento) y cuesta unas 3 veces más aturdirlos. Los personajes famosos van rotando: cada tantos días del juego están en otro de sus lugares.', 'Canon bosses have a boss bar, more health and more damage (the health shown already includes the boost) and take about 3 times more to stagger. Famous characters rotate: every few in-game days they are at another of their places.'], hasVideo: ['Video', 'Video'], copied: ['¡Copiado!', 'Copied!'], copyFail: ['Selecciónalo y cópialo', 'Select it and copy'], spawnHint: ['Para spawnear en la consola (devcommands)', 'To spawn it in the console (devcommands)'],
@@ -232,10 +233,12 @@ function bars(rows, max, col) {
 function pShips() {
   const kinds = ['ship', 'speeder', 'walker', 'tank', 'defense', 'droid'];
   const by = k => D.ships.filter(s => s.kind === k);
+  const fotos = D.ships.filter(s => s.soon && s.img);
   return `<section class="band"><div class="wrap">${head(t('ships'), t('shipsLead'))}
+    ${fotos.length ? `<h2 style="margin-top:20px">${esc(t('newShips'))}</h2><p class="small">${esc(t('newShipsLead'))}</p><div class="clips" tabindex="0" role="group" aria-label="${esc(t('newShips'))}">${fotos.map(s => `<button type="button" class="foto" data-item="${esc(s.id)}"><img src="${esc(s.img)}" width="1200" height="675" loading="lazy" alt=""><span>${esc(L(s.n))}</span></button>`).join('')}</div>` : ''}
     ${kinds.map(k => by(k).length ? `<h2 style="margin-top:20px">${esc(t(k))}</h2><div class="grid">${by(k).map(s => {
       const w = (s.w || []).map(([a, n]) => `<span class="tag">${n > 1 ? n + ' ' : ''}${esc(t(a))}</span>`).join('');
-      const sp = s.fl ? bars([[t('speed'), s.fl.ForwardSpeed], [t('boost'), s.fl.ForwardBoostSpeed]], 125, '#5cc2ff') : '';
+      const sp = s.fl ? bars([[t('speed'), s.fl.ForwardSpeed], [t('boost'), s.fl.ForwardBoostSpeed]], 140, '#5cc2ff') : '';
       return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${s.soon ? `<div class="tags">${soonTag(s)}</div>` : ''}${sp}${(V.shipClips || {})[s.id] ? `<span class="tag vid">▶ ${esc(t('hasVideo'))}</span>` : ''}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
     }).join('')}</div>` : '').join('')}
     <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${[...new Set(Object.values(V.shipClips || {}).flat())].map(k => clip(k)).join('')}</div>
@@ -416,6 +419,7 @@ function openItem(id) {
   const st = it.st ? `<p class="small"><b>${esc(t('station'))}:</b> ${esc(L(it.st))}${it.st.lvl ? ` · ${esc(t('lvl'))} ${it.st.lvl}` : ''}</p>` : '';
   document.getElementById('mBody').innerHTML = `
     <div class="row" style="margin-right:44px">${ico(it.icon, L(it.n), 'lg')}<div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(it.n))}</h2>${badge(it.mod)} ${soonTag(it)}</div></div>${pfLine(it.id)}
+    ${it.img ? `<img class="mfoto" src="${esc(it.img)}" width="1200" height="675" alt="${esc(L(it.n))}">` : ''}
     ${L(it.d) ? `<p style="margin-top:14px;color:#cfd6e1">${esc(L(it.d))}</p>` : ''}
     ${s.dmg ? `<div class="dmg" style="margin:10px 0">${dmgTags(it)}</div>` : ''}
     ${kv.length ? `<div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : ''}
