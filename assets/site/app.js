@@ -76,6 +76,7 @@ const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[lang] ?? o.es ??
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const modOf = id => V.mods.find(m => m.id === id);
 const badge = id => { const m = modOf(id); return m ? `<span class="badge" style="--bc:${m.color}" title="${esc(m.pkg)}">${esc(L(m.n))}</span>` : ''; };
+const soonTag = o => (o && o.soon ? `<span class="tag gold">${esc(t('soon'))}</span>` : '');
 const nm = id => (D && D.names[id] ? L(D.names[id]) : id);
 const iconOf = id => (D && D.icons[id]) || null;
 const ico = (src, alt, cls = '') => `<div class="ico ${cls}">${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : `<span class="gl">${esc((alt || '?').trim()[0] || '?')}</span>`}</div>`;
@@ -235,7 +236,7 @@ function pShips() {
     ${kinds.map(k => by(k).length ? `<h2 style="margin-top:20px">${esc(t(k))}</h2><div class="grid">${by(k).map(s => {
       const w = (s.w || []).map(([a, n]) => `<span class="tag">${n > 1 ? n + ' ' : ''}${esc(t(a))}</span>`).join('');
       const sp = s.fl ? bars([[t('speed'), s.fl.ForwardSpeed], [t('boost'), s.fl.ForwardBoostSpeed]], 125, '#5cc2ff') : '';
-      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${sp}${(V.shipClips || {})[s.id] ? `<span class="tag vid">▶ ${esc(t('hasVideo'))}</span>` : ''}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
+      return `<button type="button" class="card" data-item="${esc(s.id)}"><div class="row">${ico(s.icon, L(s.n), 'lg')}<div><h3>${esc(L(s.n))}</h3>${badge('ships')}${pfId(s.id)}</div></div>${s.soon ? `<div class="tags">${soonTag(s)}</div>` : ''}${sp}${(V.shipClips || {})[s.id] ? `<span class="tag vid">▶ ${esc(t('hasVideo'))}</span>` : ''}${w ? `<div class="tags">${w}</div>` : ''}</button>`;
     }).join('')}</div>` : '').join('')}
     <h2 style="margin-top:34px">${esc(t('clips'))}</h2><div class="gal">${[...new Set(Object.values(V.shipClips || {}).flat())].map(k => clip(k)).join('')}</div>
   </div></section>`;
@@ -339,7 +340,7 @@ function pProfs() {
 function pMech() {
   return `<section class="band"><div class="wrap">${head(t('mech'), t('mechLead'))}
     <div class="scroll" style="display:flex;gap:8px;margin-bottom:20px">${V.mech.map(m => `<a class="chip" style="display:inline-flex;align-items:center;flex:none" href="#m-${m.id}">${esc(L(m.n))}</a>`).join('')}</div>
-    <div class="grid lg">${V.mech.map(m => `<article class="card" id="m-${m.id}"><div class="row" style="justify-content:space-between"><h3>${esc(L(m.n))}</h3>${badge(m.mod)}</div>${L(m.b).map(x => `<p>${esc(x)}</p>`).join('')}${mechExtra(m.id)}${m.clip ? clip(m.clip) : ''}${m.shots ? shots(m.shots) : ''}</article>`).join('')}</div></div></section>`;
+    <div class="grid lg">${V.mech.map(m => `<article class="card" id="m-${m.id}"><div class="row" style="justify-content:space-between"><h3>${esc(L(m.n))}</h3>${badge(m.mod)}</div>${m.soon ? `<div class="tags" style="margin-bottom:8px">${soonTag(m)}</div>` : ''}${L(m.b).map(x => `<p>${esc(x)}</p>`).join('')}${mechExtra(m.id)}${m.clip ? clip(m.clip) : ''}${m.shots ? shots(m.shots) : ''}</article>`).join('')}</div></div></section>`;
 }
 function pGames() {
   return `<section class="band"><div class="wrap">${head(t('games'), t('gamesLead'))}
@@ -414,7 +415,7 @@ function openItem(id) {
   const tags = (it.tags || []).map(x => `<span class="tag ${x === 'unique' ? 'gold' : x === 'beskar' ? 'red' : x === 'clone' ? 'blue' : ''}">${esc(t(x))}</span>`).join('');
   const st = it.st ? `<p class="small"><b>${esc(t('station'))}:</b> ${esc(L(it.st))}${it.st.lvl ? ` · ${esc(t('lvl'))} ${it.st.lvl}` : ''}</p>` : '';
   document.getElementById('mBody').innerHTML = `
-    <div class="row" style="margin-right:44px">${ico(it.icon, L(it.n), 'lg')}<div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(it.n))}</h2>${badge(it.mod)}</div></div>${pfLine(it.id)}
+    <div class="row" style="margin-right:44px">${ico(it.icon, L(it.n), 'lg')}<div><h2 id="mTitle" style="margin:0 0 6px">${esc(L(it.n))}</h2>${badge(it.mod)} ${soonTag(it)}</div></div>${pfLine(it.id)}
     ${L(it.d) ? `<p style="margin-top:14px;color:#cfd6e1">${esc(L(it.d))}</p>` : ''}
     ${s.dmg ? `<div class="dmg" style="margin:10px 0">${dmgTags(it)}</div>` : ''}
     ${kv.length ? `<div class="kv">${kv.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>` : ''}
