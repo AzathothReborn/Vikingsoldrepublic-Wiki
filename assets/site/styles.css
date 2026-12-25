@@ -119,6 +119,11 @@ ul.clean{margin:0;padding-left:1.1em}ul.clean li{margin:.25em 0}
 .foto:hover img,.foto:focus-visible img{border-color:#5cc2ff}
 .foto span{display:block;font:600 15px var(--hd);margin-top:6px}
 .mfoto{margin-top:14px}
+.keys{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));margin:10px 0 6px}
+.keys div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.keys div{grid-template-columns:108px minmax(0,1fr)}}
+.keys .key{justify-self:start;white-space:normal;line-height:1.25}
+.keys p{margin:0;color:#cfd6e1;font-size:15px}
 .carnav{display:flex;gap:8px}
 .carnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#141a24;cursor:pointer;font-size:20px}
 .gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
